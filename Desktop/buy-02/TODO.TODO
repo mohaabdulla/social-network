@@ -1,0 +1,496 @@
+# E-Commerce Platform Extension Roadmap (buy-02)
+# buy-01 → buy-02: Orders + Cart + Search + Jenkins + SonarQube
+
+---
+
+## Phase 1 — Repo Setup & Migration from buy-01
+
+- [ ] Copy all services from buy-01 into buy-02/:
+  ```
+  buy-02/
+  ├── user-service/
+  ├── product-service/
+  ├── media-service/
+  ├── api-gateway/
+  ├── eureka-server/
+  ├── frontend/
+  └── docker-compose.yml
+  ```
+- [ ] Push initial code to buy-02 GitHub repo (`git remote add origin ...`)
+- [ ] Create a `develop` branch — all feature work goes on branches, merged to `main` via PR
+- [ ] Verify `docker compose up --build` on the migrated code → all services green before adding anything new
+
+---
+
+## Phase 2 — Git Workflow & PR Process (CRITICAL FOR AUDIT)
+
+- [ ] Define branch naming convention: `feature/<name>`, `fix/<name>`, `chore/<name>`
+- [ ] For **every** new feature from this point: create a branch → open PR → get code review → merge to main
+- [ ] Add a PR template (`.github/pull_request_template.md`) with checklist: tests pass, SonarQube clean, reviewed
+- [ ] Keep main branch always deployable — never commit directly to main
+- [ ] Document at least one PR with inline code review comments (audit will check the GitHub PR history)
+
+---
+
+## Phase 3 — SonarQube Setup (safe-zone)
+
+### Docker Setup
+- [ ] Add `sonarqube` service to `docker-compose.yml` (image: `sonarqube:community`, port 9000)
+- [ ] Verify SonarQube UI accessible at `localhost:9000` (default admin/admin, change on first login)
+- [ ] Create a SonarQube project for each service: `user-service`, `product-service`, `media-service`, `cart-service`, `order-service`
+
+### Backend Configuration
+- [ ] Add `sonar-maven-plugin` to each Spring Boot service's `pom.xml`
+- [ ] Add `sonar.properties` or configure `sonar.*` keys in each `pom.xml`:
+  - `sonar.host.url=http://localhost:9000`
+  - `sonar.projectKey=<service-name>`
+  - `sonar.login=<token>` (store token in env var, never hardcode)
+- [ ] Run initial analysis: `mvn sonar:sonar` → verify results appear in SonarQube dashboard
+
+### Frontend Configuration
+- [ ] Add `sonarqube-scanner` npm package to `frontend/`
+- [ ] Add `sonar-project.properties` to `frontend/` root
+- [ ] Run: `npx sonar-scanner` → verify Angular project appears in SonarQube
+
+### GitHub Integration
+- [ ] Add `.github/workflows/sonar.yml` — triggers on every `push` and `pull_request`
+  - Runs `mvn sonar:sonar` for each changed service
+  - Fails the workflow if Quality Gate fails
+- [ ] Set `SONAR_TOKEN` and `SONAR_HOST_URL` as GitHub Actions secrets
+- [ ] Verify: open a PR → GitHub Actions runs SonarQube → result posted as PR check
+
+### Code Quality Fixes
+- [ ] Review initial SonarQube reports → fix all Critical and Major issues in each service
+- [ ] Document fixes made (reference in PR descriptions)
+- [ ] Configure Quality Gate: fail if new code has bugs, vulnerabilities, or coverage < 70%
+
+### Code Review & Approval Process
+- [ ] Enable branch protection on `main`: require at least 1 PR approval + all status checks green
+- [ ] SonarQube Quality Gate must pass before merge is allowed
+
+### Bonus
+- [ ] Set up SonarQube email/Slack notifications for analysis results
+- [ ] Install SonarLint plugin in VS Code / IntelliJ for real-time feedback during development
+
+---
+
+## Phase 4 — Jenkins CI/CD Pipeline (mr-jenk)
+
+### Jenkins Setup
+- [ ] Add `jenkins` service to `docker-compose.yml` (image: `jenkins/jenkins:lts`, port 8090→8080)
+  - Mount `/var/jenkins_home` as a named volume for persistence
+  - Give Jenkins access to Docker socket (`/var/run/docker.sock`) so it can run containers
+- [ ] First-run wizard: install suggested plugins + add:
+  - Pipeline, Docker Pipeline, GitHub Integration, JUnit, Slack Notification, Email Extension
+- [ ] Configure Jenkins global credentials:
+  - GitHub token (for SCM polling)
+  - DockerHub credentials (for image push)
+  - SonarQube token (for quality gate)
+  - Slack/email credentials (for notifications)
+- [ ] Create Jenkins build agent if needed (or use built-in agent for single-machine setup)
+
+### Jenkinsfile (Declarative Pipeline)
+- [ ] Create `Jenkinsfile` at repo root with these stages:
+  ```groovy
+  pipeline {
+    agent any
+    stages {
+      stage('Checkout')     { steps { checkout scm } }
+      stage('Build')        { steps { sh 'mvn -pl user-service,product-service,... clean package -DskipTests' } }
+      stage('Test')         { steps { sh 'mvn -pl user-service,product-service,... test' }
+                              post { always { junit '**/target/surefire-reports/*.xml' } } }
+      stage('SonarQube')    { steps { withSonarQubeEnv('SonarQube') { sh 'mvn sonar:sonar' } } }
+      stage('Quality Gate') { steps { waitForQualityGate abortPipeline: true } }
+      stage('Docker Build') { steps { sh 'docker compose build' } }
+      stage('Deploy')       { steps { sh 'docker compose up -d' } }
+    }
+    post {
+      success { slackSend color: 'good', message: "Build #${BUILD_NUMBER} passed ✅" }
+      failure { slackSend color: 'danger', message: "Build #${BUILD_NUMBER} FAILED ❌" }
+    }
+  }
+  ```
+- [ ] Create a Jenkins Pipeline job pointing to the GitHub repo, Jenkinsfile at root
+- [ ] Enable SCM polling or GitHub webhook → every push triggers the pipeline automatically
+- [ ] Test: commit a change → pipeline starts automatically → verify all stages green
+
+### Automated Testing in Pipeline
+- [ ] Verify JUnit test reports are published after `Test` stage (check Jenkins build page for test trends)
+- [ ] Add Angular tests to pipeline:
+  ```sh
+  cd frontend && npm ci && ng test --watch=false --browsers=ChromeHeadless
+  ```
+- [ ] Pipeline must FAIL if any test fails — verify by deliberately breaking one test
+
+### Deployment & Rollback
+- [ ] Deploy stage runs `docker compose up -d --build` on successful pipeline
+- [ ] Rollback strategy: tag each successful Docker image with `BUILD_NUMBER`; on failure, redeploy the previous tag
+  ```groovy
+  stage('Rollback') {
+    when { expression { currentBuild.result == 'FAILURE' } }
+    steps { sh "docker compose up -d --no-build" }  // re-uses previous images
+  }
+  ```
+- [ ] Verify rollback: force a deploy failure → confirm previous version stays running
+
+### Notifications
+- [ ] Email notifications: configure Jenkins SMTP → send on build failure to team
+- [ ] Slack notifications: install Slack Notification plugin → `#ci-alerts` channel on success/failure
+- [ ] Notification message must include: build number, branch name, commit SHA, link to build log
+
+### Security
+- [ ] Jenkins dashboard: restrict access (create admin user, disable anonymous access)
+- [ ] All secrets stored as Jenkins Credentials (never in Jenkinsfile or env)
+- [ ] Jenkinsfile reviewed for best practices (SonarQube will flag inline secrets)
+
+### Bonus
+- [ ] Parameterized builds: add `DEPLOY_ENV` parameter (dev / staging / prod)
+- [ ] Distributed builds: configure a second Jenkins agent for running Angular tests in parallel
+
+---
+
+## Phase 5 — Database Design for New Features
+
+- [ ] In `product-service` MongoDB: no schema changes needed — products already have `id`, `name`, `price`, `quantity`
+- [ ] New `cart_db` MongoDB database for cart-service:
+  - `Cart` document: `id`, `userId`, `items: [{productId, productName, price, quantity, imageUrl}]`, `updatedAt`
+- [ ] New `order_db` MongoDB database for order-service:
+  - `Order` document: `id`, `userId`, `sellerId`, `items: [{productId, productName, price, quantity}]`, `totalAmount`, `status` (PENDING/CONFIRMED/SHIPPED/DELIVERED/CANCELLED), `deliveryAddress`, `createdAt`, `updatedAt`
+- [ ] In `user-service` `user_db`: add fields to `User`:
+  - `totalSpent` (Double, default 0.0)
+  - `orderCount` (Integer, default 0)
+- [ ] Add Eureka + Kafka topic registrations for new services (`cart-events`, `order-events`)
+
+---
+
+## Phase 6 — Shopping Cart Microservice
+
+### Scaffold
+- [ ] Create `cart-service/` Spring Boot app (Spring Web, Spring Data MongoDB, Spring Security, Eureka Client, Lombok)
+- [ ] Register in `docker-compose.yml`, Eureka, and API Gateway route: `/api/cart/**` → `cart-service`
+- [ ] JWT filter identical to other services (reuse pattern from buy-01)
+
+### Domain & Repository
+- [ ] Create `Cart` document with `userId` (indexed, unique per user), `items` list, `updatedAt`
+- [ ] Create `CartRepository` extending `MongoRepository<Cart, String>` with `findByUserId()`
+
+### Endpoints
+- [ ] `GET /api/cart` — get current user's cart (authenticated)
+  - Return cart with enriched product data (call product-service for current price/stock)
+  - Return empty cart `{ items: [] }` if none exists yet
+- [ ] `POST /api/cart/items` — add item to cart
+  - Body: `{ productId, quantity }`
+  - Validate: product exists, quantity >= 1, sufficient stock
+  - If product already in cart → increment quantity
+  - Return: updated cart
+- [ ] `PUT /api/cart/items/{productId}` — update item quantity
+  - quantity = 0 → remove item
+  - Return: updated cart
+- [ ] `DELETE /api/cart/items/{productId}` — remove single item
+- [ ] `DELETE /api/cart` — clear entire cart
+- [ ] `POST /api/cart/checkout` — place order (CLIENT only)
+  - Validate all items still in stock
+  - Create `Order` via order-service (REST call or Kafka event)
+  - Decrement stock in product-service for each item
+  - Clear the cart after successful order creation
+  - Return: `{ orderId, totalAmount, status: "PENDING" }`
+
+### Cart Persistence
+- [ ] Cart stored in MongoDB — persists across browser refreshes ✅ (audit requirement)
+- [ ] `updatedAt` timestamp updated on every mutation
+
+### Kafka Events
+- [ ] Consume `UserDeletedEvent` → delete user's cart
+- [ ] Consume `ProductDeletedEvent` → remove that product from all carts
+
+---
+
+## Phase 7 — Order Microservice
+
+### Scaffold
+- [ ] Create `order-service/` Spring Boot app (Spring Web, Spring Data MongoDB, Spring Security, Eureka Client, Lombok)
+- [ ] Register in `docker-compose.yml`, Eureka, and API Gateway route: `/api/orders/**` → `order-service`
+
+### Domain & Repository
+- [ ] Create `Order` document (fields listed in Phase 5)
+- [ ] `OrderRepository` with:
+  - `findByUserId(String userId, Pageable pageable)`
+  - `findBySellerId(String sellerId, Pageable pageable)`
+  - `findByUserIdAndStatus(String userId, String status, Pageable pageable)`
+
+### Endpoints — CLIENT
+- [ ] `POST /api/orders` — place order (called by cart-service checkout, or directly)
+  - Body: `{ items, deliveryAddress }`
+  - Validate: items not empty, delivery address present
+  - Set status to `PENDING`, calculate `totalAmount`
+  - Publish `OrderCreatedEvent` to Kafka
+  - Return: `201 Created` with order DTO
+- [ ] `GET /api/orders` — list own orders (CLIENT: filter by userId)
+  - Query params: `?status=PENDING&page=0&size=10&keyword=` (keyword searches product names)
+- [ ] `GET /api/orders/{id}` — get order detail (own orders only)
+- [ ] `DELETE /api/orders/{id}` — cancel order (only if status = PENDING)
+  - Restock products via Kafka `OrderCancelledEvent`
+
+### Endpoints — SELLER
+- [ ] `GET /api/orders/seller` — list orders containing seller's products (filter by sellerId)
+  - Query params: `?status=&page=&size=&keyword=`
+- [ ] `PUT /api/orders/{id}/status` — update order status (SELLER only)
+  - Allowed transitions: PENDING → CONFIRMED → SHIPPED → DELIVERED
+  - Return `400` for invalid transitions
+
+### Order Management
+- [ ] `DELETE /api/orders/{id}` for SELLER — remove order record (DELIVERED/CANCELLED only)
+- [ ] Search functionality: text search across `items[].productName` and `deliveryAddress`
+  - Use MongoDB `$text` index on `Order` or regex query for keyword search
+
+### Kafka Events
+- [ ] Publish `OrderCreatedEvent` → product-service decrements stock, user-service increments `orderCount` + `totalSpent`
+- [ ] Publish `OrderCancelledEvent` → product-service restocks items
+- [ ] Consume `UserDeletedEvent` → anonymize orders (keep records, null out userId)
+- [ ] Consume `ProductDeletedEvent` → mark affected order items as "product unavailable"
+
+---
+
+## Phase 8 — Search & Filtering in Product Service
+
+- [ ] Add MongoDB text index to `Product` collection on `name` and `description`:
+  ```java
+  @TextIndexed(weight = 2) private String name;
+  @TextIndexed private String description;
+  ```
+- [ ] Enhance `GET /api/products` with query parameters:
+  - `?keyword=` — full-text search (use `TextCriteria` with MongoDB)
+  - `?minPrice=&maxPrice=` — price range filter
+  - `?minQuantity=` — in-stock filter (quantity >= n)
+  - `?sellerId=` — filter by seller
+  - `?sortBy=price&sortDir=asc` — sorting (price, name, createdAt)
+  - `?page=0&size=12` — pagination (return `Page<ProductDTO>` with totalPages)
+- [ ] Return `ProductSearchResponse`: `{ content: [...], totalElements, totalPages, currentPage }`
+- [ ] Update API Gateway route to pass all query params through
+
+---
+
+## Phase 9 — User Profile Enhancements
+
+### Client Profile
+- [ ] Add `GET /api/users/{id}/profile` — return enriched profile:
+  - `totalSpent` (sum from order-service)
+  - `orderCount`
+  - `mostBoughtProducts`: top 3 products by order frequency (aggregate from order-service)
+  - `recentOrders`: last 5 orders (from order-service)
+- [ ] Track `totalSpent` and `orderCount` via Kafka `OrderCreatedEvent` consumer in user-service
+
+### Seller Profile
+- [ ] Add `GET /api/users/{id}/seller-profile` — return:
+  - `totalRevenue`: sum of all DELIVERED order amounts for this seller's products
+  - `bestSellingProducts`: top 5 products by units sold (aggregate from order-service)
+  - `totalProductsSold`: count of units sold
+  - `pendingOrders`: count of PENDING orders for their products
+- [ ] Compute metrics by calling order-service REST API (or via Kafka aggregate events)
+
+---
+
+## Phase 10 — Angular Frontend Enhancements
+
+### New Services
+- [ ] `CartService`: `getCart()`, `addItem()`, `updateItem()`, `removeItem()`, `clearCart()`, `checkout()` — signal-based `cartCount()`
+- [ ] `OrderService`: `placeOrder()`, `getMyOrders()`, `getSellerOrders()`, `cancelOrder()`, `updateOrderStatus()`
+- [ ] `SearchService`: `searchProducts(params)` wrapping the enhanced `/api/products` endpoint
+- [ ] Enhance `UserService`: `getProfile()`, `getSellerProfile()`
+
+### Shopping Cart
+- [ ] `CartIconComponent` (in navbar): shows badge with item count, links to `/cart`
+- [ ] `CartPageComponent` (`/cart`):
+  - List all cart items: image, name, price, quantity stepper (+/−), remove button
+  - Order summary: subtotal, item count
+  - "Proceed to Checkout" button → opens `CheckoutModalComponent` or navigates to `/checkout`
+  - Empty cart message with "Browse Products" link
+- [ ] `CheckoutComponent` (`/checkout`):
+  - Delivery address form (required: street, city, country)
+  - Order summary (readonly)
+  - "Place Order (Pay on Delivery)" button
+  - On success: show order ID and confirmation message, redirect to `/orders`
+- [ ] Cart persists on page refresh (data comes from MongoDB via API — no localStorage needed)
+
+### Orders Pages
+- [ ] `OrderListComponent` (`/orders`, authGuard):
+  - CLIENT view: table of own orders with status badge, date, total
+  - Search bar (keyword filter) + status dropdown filter
+  - "Cancel" button for PENDING orders (with confirm dialog)
+- [ ] `OrderDetailComponent` (`/orders/:id`):
+  - Full order detail: items, delivery address, status timeline
+- [ ] `SellerOrdersComponent` (`/seller/orders`, sellerGuard):
+  - Table of orders containing seller's products
+  - Status update dropdown (CONFIRMED / SHIPPED / DELIVERED) per order row
+  - Keyword search + status filter
+
+### Search & Filter UI
+- [ ] Add search bar to `ProductListComponent` (top of page, real-time debounced input — 300ms)
+- [ ] Add filter sidebar / filter bar:
+  - Price range (min/max number inputs)
+  - Sort by dropdown (name A-Z, price low-high, price high-low, newest)
+  - In-stock only toggle
+- [ ] Pagination controls at bottom (prev/next + page number, total results count)
+- [ ] Search params synced to URL query string (`?keyword=&minPrice=`) for shareable links
+
+### User Profile Pages
+- [ ] `UserProfileComponent` (`/profile`, authGuard):
+  - CLIENT: avatar, name, email, total spent, order count, top bought products (card grid)
+  - SELLER: avatar, name, email, total revenue, best-selling products table, pending orders count
+  - Edit profile button (links to existing update flow)
+- [ ] Update `NavbarComponent`: add "My Profile" link, "My Orders" link, "Cart" icon
+
+### Responsive Design
+- [ ] Use Angular CDK BreakpointObserver or CSS media queries throughout
+- [ ] Product grid: 4 cols (desktop) → 2 cols (tablet) → 1 col (mobile)
+- [ ] Navbar collapses to hamburger menu on mobile
+- [ ] Cart, checkout, order pages all mobile-friendly
+- [ ] Test at 320px, 768px, 1024px, 1440px breakpoints
+
+### Routing Updates
+- [ ] `/cart` → `CartPageComponent` (authGuard)
+- [ ] `/checkout` → `CheckoutComponent` (authGuard)
+- [ ] `/orders` → `OrderListComponent` (authGuard)
+- [ ] `/orders/:id` → `OrderDetailComponent` (authGuard)
+- [ ] `/seller/orders` → `SellerOrdersComponent` (authGuard + sellerGuard)
+- [ ] `/profile` → `UserProfileComponent` (authGuard)
+
+---
+
+## Phase 11 — Error Handling & Validation
+
+### Backend (extend buy-01 patterns)
+- [ ] `cart-service` `GlobalExceptionHandler`:
+  - `ProductNotFoundException` → 404 "Product not found"
+  - Insufficient stock → 409 "Insufficient stock: only N items available"
+  - Empty cart checkout → 400 "Cart is empty"
+- [ ] `order-service` `GlobalExceptionHandler`:
+  - Invalid status transition → 400 "Cannot transition from X to Y"
+  - Cancel non-PENDING order → 400 "Only PENDING orders can be cancelled"
+  - Access another user's order → 403 Forbidden
+- [ ] All request DTOs annotated with `@Valid`, `@NotBlank`, `@Min`, etc.
+
+### Frontend
+- [ ] Cart: show "Only N items in stock" if user tries to add more than available
+- [ ] Checkout: delivery address form with inline validation (required fields)
+- [ ] Order cancel: confirm dialog before API call
+- [ ] All HTTP errors shown via `ErrorMessageComponent`
+
+---
+
+## Phase 12 — Security (Maintain buy-01 Standards)
+
+- [ ] All new services use the same JWT filter pattern (copy from user-service)
+- [ ] Cart endpoints: require authenticated user; `userId` always from JWT (never from request body)
+- [ ] Order endpoints: ownership verified server-side before any read/write
+- [ ] Seller cannot update another seller's order status (verify product ownership in order-service)
+- [ ] New API Gateway routes for `/api/cart/**`, `/api/orders/**` added with JWT validation
+- [ ] CORS config updated for new services (same `localhost:4200` origin)
+- [ ] All new services have SSL keystore configured (or SSL terminated at gateway like buy-01)
+
+---
+
+## Phase 13 — Docker & Deployment Update
+
+- [ ] Add to `docker-compose.yml`:
+  - `cart-service` (port 8085)
+  - `order-service` (port 8086)
+  - `sonarqube` (port 9000) + `sonarqube-db` (PostgreSQL for SonarQube)
+  - `jenkins` (port 8090)
+  - New Kafka topics: `cart-events`, `order-events`
+- [ ] Add `depends_on` for new services (depend on kafka, eureka, mongo)
+- [ ] Add new `Dockerfile` for `cart-service` and `order-service` (same multi-stage pattern)
+- [ ] Update nginx config in `frontend/` to proxy `/api/cart/**` and `/api/orders/**`
+- [ ] Test: `docker compose up --build` → all containers healthy including sonarqube and jenkins
+
+---
+
+## Phase 14 — Testing
+
+### Backend Integration Tests
+- [ ] Cart Service:
+  - [ ] Add item to cart → verify item appears in GET /api/cart
+  - [ ] Add same item twice → verify quantity incremented
+  - [ ] Add more than stock → verify 409
+  - [ ] Checkout with empty cart → verify 400
+  - [ ] Checkout success → verify order created + cart cleared + stock decremented
+  - [ ] CLIENT tries to access another user's cart → verify 403
+- [ ] Order Service:
+  - [ ] Place order → verify 201, status = PENDING
+  - [ ] Cancel PENDING order → verify 200, stock restored
+  - [ ] Cancel DELIVERED order → verify 400
+  - [ ] SELLER updates status PENDING→CONFIRMED → verify 200
+  - [ ] Invalid status transition → verify 400
+  - [ ] Access another user's order → verify 403
+- [ ] Product Search:
+  - [ ] Search with keyword → results contain matching products
+  - [ ] Filter by price range → results within range only
+  - [ ] Empty results → verify 200 with empty list, not 404
+- [ ] User Profile:
+  - [ ] CLIENT profile returns `totalSpent` and `orderCount`
+  - [ ] SELLER profile returns `totalRevenue` and `bestSellingProducts`
+
+### Angular Unit Tests
+- [ ] `CartService`: addItem updates cart signal, removeItem removes it
+- [ ] `CartPageComponent`: renders items, checkout button disabled when cart empty
+- [ ] `CheckoutComponent`: form invalid when address missing, calls orderService.placeOrder on submit
+- [ ] `OrderListComponent`: renders orders, cancel button only shown for PENDING orders
+- [ ] `SearchService`: debounce 300ms, passes all filter params to API
+- [ ] `ProductListComponent`: search bar updates results, pagination controls render
+- [ ] `UserProfileComponent`: shows CLIENT stats for CLIENT role, seller stats for SELLER role
+- [ ] Run: `ng test --watch=false` → 0 failures
+
+### Jenkins Pipeline Tests
+- [ ] Break a unit test → verify Jenkins pipeline fails at Test stage
+- [ ] Fix test → pipeline passes all stages
+- [ ] SonarQube violation introduced → Quality Gate fails → pipeline blocked
+- [ ] Successful pipeline → Docker deploy runs automatically
+
+---
+
+## Phase 15 — Final Audit Prep
+
+### Manual Verification (requires running stack)
+- [ ] `docker compose up --build` → all services healthy (including jenkins at :8090, sonarqube at :9000)
+- [ ] Cart persists: add items → refresh page → items still in cart ✅ (top audit question)
+- [ ] Full CLIENT journey: Register → Login → Search products (keyword + filter) → Add to cart → Checkout → View order
+- [ ] Full SELLER journey: Login → View seller orders → Update order status → View seller profile (revenue)
+- [ ] Jenkins pipeline runs end-to-end on a commit push
+- [ ] SonarQube dashboard shows green Quality Gate for all services
+- [ ] GitHub PR history shows real PRs with code review comments (at least 3-5 PRs)
+- [ ] Responsive check: open Angular app on mobile viewport → layout correct, no overflow
+- [ ] SonarQube: no unresolved Critical or Major code issues
+
+### Bonus (Optional)
+- [ ] Wishlist: `POST /api/wishlist/{productId}` (add), `GET /api/wishlist` (list), `DELETE /api/wishlist/{productId}` (remove)
+  - Angular `WishlistComponent` + heart-icon button on product cards
+- [ ] Multiple payment methods: extend checkout DTO with `paymentMethod` enum (PAY_ON_DELIVERY / CREDIT_CARD)
+  - Credit card: mock validation (Luhn check client-side, no real payment gateway)
+
+---
+
+## FINAL "PASS AUDIT" CHECKLIST
+
+- [ ] Shopping cart functional: add, update, remove, persist across refresh
+- [ ] Checkout (pay on delivery) creates an order and clears cart
+- [ ] Orders page shows correct orders for CLIENT and SELLER
+- [ ] Order status management works (SELLER can transition status)
+- [ ] Order cancellation works for PENDING orders (restocks products)
+- [ ] Product search by keyword returns correct results
+- [ ] Filtering by price range + sort works correctly
+- [ ] User profile shows spending / order stats for CLIENT
+- [ ] Seller profile shows revenue / best-selling products
+- [ ] SonarQube dashboard green — no unresolved Critical/Major issues
+- [ ] Jenkins pipeline configured and triggered automatically on push
+- [ ] Pipeline fails on test failure, fails on SonarQube Quality Gate failure
+- [ ] Deployment automated after successful pipeline
+- [ ] GitHub PR history shows collaborative development process (PRs + reviews)
+- [ ] All branches merged via PR — main is always up to date
+- [ ] Responsive UI: works on mobile, tablet, desktop
+- [ ] Error handling: graceful messages for all user interactions
+- [ ] Security: JWT on all new endpoints, ownership enforced server-side
+- [ ] Unit tests in place for all critical new components
+- [ ] (Bonus) Wishlist feature working
+- [ ] (Bonus) Multiple payment methods working
+- [ ] (Bonus) Jenkins parameterized builds working
+- [ ] (Bonus) SonarQube IDE integration + Slack notifications working
