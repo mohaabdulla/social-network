@@ -1015,7 +1015,7 @@ const handleCreateComment = async (postId: number) => {
 
     if (loading) {
         return (
-            <div className="groups-page">
+            <div className="groups-page groups-detail-page">
                 <Sidebar activePage="groups" />
                 <div className="group-chat-container">
                     <div className="loading-message">Loading group...</div>
@@ -1026,7 +1026,7 @@ const handleCreateComment = async (postId: number) => {
 
     if (error) {
         return (
-            <div className="groups-page">
+            <div className="groups-page groups-detail-page">
                 <Sidebar activePage="groups" />
                 <div className="group-chat-container">
                     <div className="page-error-message">{error}</div>
@@ -1036,7 +1036,7 @@ const handleCreateComment = async (postId: number) => {
     }
 
     return (
-        <div className="home-page">
+        <div className="app-page groups-detail-page">
             <Sidebar activePage="groups" />
 
             <main className="main-content">

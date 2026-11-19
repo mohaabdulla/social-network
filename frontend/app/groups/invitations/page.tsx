@@ -165,7 +165,7 @@ export default function GroupInvitationsPage() {
     }
 
     return (
-        <div className="home-page">
+        <div className="app-page groups-invitations-page">
             <Sidebar activePage="groups" />
 
             <main className="main-content">

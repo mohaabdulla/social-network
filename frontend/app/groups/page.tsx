@@ -60,7 +60,7 @@ export default function GroupsPage() {
     }
 
     return (
-        <div className="home-page">
+        <div className="app-page groups-index-page">
             <Sidebar activePage="groups" />
 
             <main className="main-content">

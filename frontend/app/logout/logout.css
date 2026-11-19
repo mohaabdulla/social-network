@@ -4,11 +4,11 @@
     align-items: center;
     justify-content: center;
     padding: 2rem;
-    background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+    background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
   }
-  
-  .logout-card {
-    background-color: white;
+
+  .logout-container .logout-card {
+    background-color: var(--app-surface);
     border-radius: var(--radius-lg);
     padding: 2.5rem;
     box-shadow: var(--shadow-md);
@@ -17,48 +17,48 @@
     text-align: center;
     animation: slideUp 0.4s ease forwards;
   }
-  
+
   @keyframes slideUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  
-  .logout-title {
+
+  .logout-container .logout-title {
     font-size: 1.75rem;
     color: var(--primary-color);
     margin-bottom: 1rem;
   }
-  
-  .logout-message {
+
+  .logout-container .logout-message {
     color: var(--text-secondary);
     margin-bottom: 2rem;
   }
-  
-  .logout-spinner {
+
+  .logout-container .logout-spinner {
     display: inline-block;
     width: 50px;
     height: 50px;
-    border: 4px solid rgba(79, 70, 229, 0.1);
+    border: 4px solid var(--app-border);
     border-radius: 50%;
     border-top-color: var(--primary-color);
     animation: spin 1s ease-in-out infinite;
     margin-bottom: 1.5rem;
   }
-  
+
   @keyframes spin {
     to { transform: rotate(360deg); }
   }
-  
-  .logout-actions {
+
+  .logout-container .logout-actions {
     display: flex;
     gap: 1rem;
     justify-content: center;
     margin-top: 1.5rem;
   }
-  
-  .logout-confirmation-button {
-    background-color: var(--primary-color);
-    color: white;
+
+  .logout-container .logout-confirmation-button {
+    background: var(--app-primary-background);
+    color: var(--app-text);
     padding: 0.75rem 1.5rem;
     border-radius: var(--radius-md);
     font-weight: 600;
@@ -66,28 +66,62 @@
     cursor: pointer;
     transition: all 0.3s ease;
   }
-  
-  .logout-confirmation-button:hover {
-    background-color: var(--primary-hover);
-    transform: translateY(-3px);
+
+  .logout-container .logout-confirmation-button:hover {
+    background: var(--app-primary-background-hover);
+    transform: none;
     box-shadow: 0 7px 14px rgba(79, 70, 229, 0.25);
   }
-  
-  .logout-cancel-button {
-    background-color: white;
+
+  .logout-container .logout-cancel-button {
+    background-color: var(--app-surface);
     color: var(--text-secondary);
     padding: 0.75rem 1.5rem;
     border-radius: var(--radius-md);
     font-weight: 600;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--app-border);
     cursor: pointer;
     transition: all 0.3s ease;
   }
-  
-  .logout-cancel-button:hover {
-    background-color: #f8fafc;
+
+  .logout-container .logout-cancel-button:hover {
+    background-color: var(--app-surface);
     color: var(--text-primary);
-    transform: translateY(-3px);
+    transform: none;
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
   }
-  
+
+
+/* Shared home theme: page-scoped surfaces and interaction states. */
+.logout-container { color: var(--app-text); font-family: var(--font-geist-sans), system-ui, sans-serif; font-size: 15px; line-height: 1.6; min-width: 0; min-height: 100dvh;  }
+.logout-container::before, .logout-container::after { content: none; }
+.logout-container :is(input, textarea, select) { color-scheme: dark; color: var(--app-text); background: var(--app-input); border-color: var(--app-border); border-radius: 9px; font-family: inherit; }
+.logout-container :is(input, textarea)::placeholder { color: var(--app-muted); opacity: .75; }
+.logout-container :is(input, textarea, select):focus { border-color: var(--app-accent); box-shadow: 0 0 0 3px var(--app-tint); }
+.logout-container :is(button, a, input, textarea, select):focus-visible { outline: 3px solid var(--app-accent); outline-offset: 3px; }
+.logout-container :is(button, .primary-button, .secondary-button, .text-link) { font-family: inherit; transition: color 160ms, background-color 160ms, border-color 160ms, box-shadow 160ms; }
+.logout-container :is(button, .primary-button, .secondary-button):disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.logout-container :is(.hero-title, .form-title, .page-title, .card-title) { color: var(--app-text); -webkit-text-fill-color: var(--app-text); background: none; text-shadow: none; letter-spacing: -.6px; }
+.logout-container :is(.hero-description, .form-subtitle, .post-date, .image-note, .empty-list-message, .loading-text) { color: var(--app-muted); }
+.logout-container :is(.primary-button, .save-button, .submit-button, .submit-button-enhanced, .create-button, .send-button, .hero-primary-button, .new-chat-button-large) { min-height: 44px; background: var(--app-primary-background); color: #fff; border: 1px solid var(--app-border-hover); border-radius: 9px; font-weight: 600; box-shadow: var(--app-shadow); }
+.logout-container :is(.primary-button, .save-button, .submit-button, .submit-button-enhanced, .create-button, .send-button, .hero-primary-button, .new-chat-button-large):hover:not(:disabled) { background: var(--app-primary-background-hover); color: #fff; border-color: var(--app-accent); transform: none; }
+.logout-container :is(.secondary-button, .cancel-button, .cancel-button-enhanced, .hero-secondary-button, .new-chat-button, .image-button, .message-button) { min-height: 44px; background: var(--app-tint); color: var(--app-accent); border: 1px solid var(--app-border); border-radius: 9px; }
+.logout-container :is(.secondary-button, .cancel-button, .cancel-button-enhanced, .hero-secondary-button, .new-chat-button, .image-button, .message-button):hover:not(:disabled) { background: var(--app-hover); color: var(--app-accent-hover); border-color: var(--app-border-hover); transform: none; }
+.logout-container :is(.tab-button, .nav-button) { color: var(--app-muted); border-color: var(--app-border); }
+.logout-container :is(.tab-button, .nav-button):hover { background: var(--app-hover); color: var(--app-accent-hover); transform: none; }
+.logout-container :is(.tab-button.active, .nav-button.active, .secondary-button.active) { background: var(--app-tint); color: var(--app-accent); border-color: var(--app-border-hover); }
+.logout-container :is(.error-message, .error-message-enhanced) { background: var(--app-danger-bg); color: var(--app-danger); border-color: var(--app-danger); }
+.logout-container .success-message { background: rgba(16,185,129,.14); color: #a7f3d0; border-color: rgba(110,231,183,.3); }
+.logout-container :is(.modal-content, .invite-modal) { background: var(--app-surface-solid); color: var(--app-text); border: 1px solid var(--app-border); border-radius: 14px; box-shadow: var(--app-shadow); max-width: calc(100vw - 32px); }
+.logout-container :is(.modal-overlay, .image-modal) { background: rgba(2,6,23,.82); backdrop-filter: blur(8px); }
+.logout-container :is(.modal-close, .close-button, .image-modal-close) { color: var(--app-muted); background: transparent; border-radius: 8px; }
+.logout-container :is(.modal-close, .close-button, .image-modal-close):hover { color: var(--app-accent-hover); background: var(--app-hover); }
+@media (max-width: 767px) {
+ .logout-container { padding: 24px 16px; }
+ .logout-container :is(input, textarea, select) { font-size: 16px; }
+ .logout-container :is(.main-content, .users-container) { padding: 20px 16px 40px; max-width: 100%; min-width: 0; }
+ .logout-container :is(.form-actions, .form-actions-enhanced, .hero-actions) { flex-wrap: wrap; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .logout-container *, .logout-container *::before, .logout-container *::after { animation: none; transition: none; }
+}

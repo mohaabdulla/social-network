@@ -163,7 +163,7 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({ onClose, onNoti
   };
 
   return (
-    <div className={styles.drawer}>
+    <div id="notification-panel" className={styles.drawer} role="region" aria-label="Notifications">
       <div className={styles.header}>
         <h3>Notifications</h3>
         <div className={styles.actions}>
@@ -174,7 +174,7 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({ onClose, onNoti
           >
             Mark all as read
           </button>
-          <button className={styles.closeButton} onClick={onClose}>
+          <button type="button" className={styles.closeButton} onClick={onClose} aria-label="Close notifications">
             &times;
           </button>
         </div>

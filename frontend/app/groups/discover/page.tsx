@@ -139,7 +139,7 @@ export default function DiscoverPage() {
   }
 
   return (
-      <div className="home-page">
+      <div className="app-page groups-discover-page">
               <Sidebar activePage="groups" />
 
             <main className="main-content">

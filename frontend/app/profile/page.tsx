@@ -2,7 +2,6 @@
 
 import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
-import '../home/home.css'
 import './profile.css'
 import Sidebar from '../../components/Sidebar'
 

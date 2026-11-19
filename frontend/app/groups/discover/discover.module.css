@@ -2,7 +2,7 @@
   margin-left: 200px;
   padding: 2.5rem 2rem;
   min-height: 100vh;
-  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
   transition: margin-left 0.3s ease;
 }
 
@@ -15,9 +15,9 @@
 .discoverHeader h1 {
   font-size: 2.5rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: none;
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  -webkit-text-fill-color: var(--app-text);
   background-clip: text;
   margin-bottom: 1rem;
   letter-spacing: -1px;
@@ -25,7 +25,7 @@
 
 .discoverHeader p {
   font-size: 1.125rem;
-  color: #64748b;
+  color: var(--app-muted);
   max-width: 600px;
   margin: 0 auto;
   line-height: 1.6;
@@ -34,9 +34,9 @@
 .discoverTitle {
   font-size: 2.5rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: none;
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  -webkit-text-fill-color: var(--app-text);
   background-clip: text;
   margin-bottom: 1rem;
   letter-spacing: -1px;
@@ -44,7 +44,7 @@
 
 .discoverSubtitle {
   font-size: 1.125rem;
-  color: #64748b;
+  color: var(--app-muted);
   margin-bottom: 0;
   line-height: 1.6;
 }
@@ -56,13 +56,13 @@
 .discoverSectionTitle {
   font-size: 1.3rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--app-muted);
   margin-bottom: 10px;
 }
 
 .discoverDescription {
   font-size: 1rem;
-  color: #64748b;
+  color: var(--app-muted);
   margin-bottom: 18px;
 }
 
@@ -73,14 +73,12 @@
 }
 
 .discoverCard {
-  background: linear-gradient(135deg,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(248, 250, 252, 0.9) 100%);
+  background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
   border-radius: 20px;
   box-shadow:
     0 8px 32px rgba(102, 126, 234, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(226, 232, 240, 0.6);
+  border: 1px solid var(--app-border);
   backdrop-filter: blur(20px);
   padding: 2rem 1.5rem;
   min-width: 280px;
@@ -102,20 +100,20 @@
 .discoverCardTitle {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--app-text);
   margin-bottom: 8px;
 }
 
 .discoverCardDesc {
   font-size: 0.98rem;
-  color: #64748b;
+  color: var(--app-muted);
   margin-bottom: 16px;
 }
 
 .discoverCardAction {
   margin-top: auto;
-  background: linear-gradient(90deg, #6366f1 0%, #818cf8 100%);
-  color: #fff;
+  background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
+  color: var(--app-text);
   border: none;
   border-radius: 8px;
   padding: 8px 22px;
@@ -126,18 +124,18 @@
 }
 
 .discoverCardAction:hover {
-  background: linear-gradient(90deg, #818cf8 0%, #6366f1 100%);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
+  transform: none;
   box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
 }
 
 /* Enhanced card hover effects */
 .discoverCard:hover {
-  transform: translateY(-4px) scale(1.02);
+  transform: none;
   box-shadow:
     0 16px 48px rgba(102, 126, 234, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  border-color: rgba(102, 126, 234, 0.3);
+  border-color: var(--app-border);
 }
 
 /* Comprehensive Mobile Responsive Styles */
@@ -190,7 +188,7 @@
   }
 
   .discoverCard:hover {
-    transform: translateY(-2px) scale(1.01);
+    transform: none;
   }
 
   .discoverCardAction {

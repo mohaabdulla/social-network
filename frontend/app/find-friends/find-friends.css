@@ -5,13 +5,13 @@
   transition: padding-left 0.3s ease;
 }
 
-.users-container {
+.find-friends-page .users-container {
   max-width: 975px;
   margin: 2rem auto;
   padding: 0 1rem;
 }
 
-.page-title {
+.find-friends-page .page-title {
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 1.5rem;
@@ -25,27 +25,27 @@
     padding-top: 80px; /* Space for hamburger menu */
   }
 
-  .users-container {
+  .find-friends-page .users-container {
     margin: 1rem auto;
     padding: 0 1rem;
     max-width: 100%;
   }
 
-  .page-title {
+  .find-friends-page .page-title {
     font-size: 1.25rem;
     margin-bottom: 1rem;
     text-align: center;
   }
 }
 
-.users-list {
+.find-friends-page .users-list {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.user-card {
-  background-color: white;
+.find-friends-page .user-card {
+  background-color: var(--app-surface);
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 12px;
@@ -58,18 +58,18 @@
   box-sizing: border-box;
 }
 
-.user-info {
+.find-friends-page .user-info {
   display: flex;
   align-items: center;
   cursor: pointer;
   flex: 1;
 }
 
-.user-avatar {
+.find-friends-page .user-avatar {
   width: 50px;
   height: 50px;
-  background-color: #1877f2;
-  color: white;
+  background-color: var(--app-tint);
+  color: var(--app-text);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -80,67 +80,67 @@
 }
 
 
-.tabs {
+.find-friends-page .tabs {
   display: flex;
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--app-border);
 }
 
-.tab-button {
+.find-friends-page .tab-button {
   padding: 0.75rem 1.5rem;
   background: none;
   border: none;
   font-size: 1rem;
   font-weight: 500;
-  color: #6b7280;
+  color: var(--app-muted);
   cursor: pointer;
   position: relative;
 }
 
-.tab-button.active {
-  color: #3b82f6;
+.find-friends-page .tab-button.active {
+  color: var(--app-accent);
   font-weight: 600;
 }
 
-.tab-button.active::after {
+.find-friends-page .tab-button.active::after {
   content: '';
   position: absolute;
   bottom: -1px;
   left: 0;
   right: 0;
   height: 2px;
-  background-color: #3b82f6;
+  background-color: var(--app-tint);
 }
 
-.request-badge {
+.find-friends-page .request-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 1.5rem;
   height: 1.5rem;
-  background-color: #ef4444;
-  color: white;
+  background-color: var(--app-danger-bg);
+  color: var(--app-text);
   border-radius: 9999px;
   font-size: 0.75rem;
   margin-left: 0.5rem;
 }
 
-.follow-button.pending {
-  background-color: #f59e0b;
+.find-friends-page .follow-button.pending {
+  background-color: rgba(245, 158, 11, 0.14);
 }
 
-.follow-button.pending:hover {
-  background-color: #d97706;
+.find-friends-page .follow-button.pending:hover {
+  background-color: rgba(245, 158, 11, 0.14);
 }
 
-.requests-list {
+.find-friends-page .requests-list {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.request-card {
-  background-color: white;
+.find-friends-page .request-card {
+  background-color: var(--app-surface);
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 12px;
@@ -150,89 +150,89 @@
   align-items: center;
 }
 
-.request-text {
+.find-friends-page .request-text {
   margin: 0;
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--app-muted);
 }
 
-.request-actions {
+.find-friends-page .request-actions {
   display: flex;
   gap: 0.5rem;
 }
 
-.accept-button {
+.find-friends-page .accept-button {
   padding: 0.5rem 1rem;
   border-radius: 4px;
   border: none;
   cursor: pointer;
   font-weight: bold;
-  background-color: #10b981;
-  color: white;
+  background-color: rgba(16, 185, 129, 0.14);
+  color: var(--app-text);
   transition: background-color 0.2s;
 }
 
-.accept-button:hover {
-  background-color: #059669;
+.find-friends-page .accept-button:hover {
+  background-color: rgba(16, 185, 129, 0.14);
 }
 
-.reject-button {
+.find-friends-page .reject-button {
   padding: 0.5rem 1rem;
   border-radius: 4px;
   border: none;
   cursor: pointer;
   font-weight: bold;
-  background-color: #ef4444;
-  color: white;
+  background-color: var(--app-danger-bg);
+  color: var(--app-text);
   transition: background-color 0.2s;
 }
 
-.reject-button:hover {
-  background-color: #dc2626;
+.find-friends-page .reject-button:hover {
+  background-color: var(--app-danger-bg);
 }
 
-.no-requests-message {
+.find-friends-page .no-requests-message {
   text-align: center;
-  color: #ffffff;
+  color: var(--app-text);
   padding: 2rem 0;
 }
 
 
-.user-details {
+.find-friends-page .user-details {
   flex: 1;
 }
 
-.user-name {
+.find-friends-page .user-name {
   margin: 0 0 4px 0;
   font-size: 18px;
 }
 
-.follow-button {
+.find-friends-page .follow-button {
   padding: 8px 16px;
   border-radius: 4px;
   border: none;
   cursor: pointer;
   font-weight: bold;
-  background-color: #3498db;
-  color: white;
+  background-color: var(--app-tint);
+  color: var(--app-text);
   transition: background-color 0.2s;
 }
 
-.follow-button:hover {
-  background-color: #2980b9;
+.find-friends-page .follow-button:hover {
+  background-color: var(--app-tint);
 }
 
-.follow-button.following {
-  background-color: #2ecc71;
+.find-friends-page .follow-button.following {
+  background-color: rgba(16, 185, 129, 0.14);
 }
 
-.follow-button.following:hover {
-  background-color: #27ae60;
+.find-friends-page .follow-button.following:hover {
+  background-color: rgba(16, 185, 129, 0.14);
 }
 
 /* Mobile responsive styles for user cards and follow buttons */
 @media (max-width: 767px) {
-  .user-card {
+  .find-friends-page .user-card {
     flex-direction: column;
     align-items: stretch;
     padding: 1rem;
@@ -240,7 +240,7 @@
     gap: 1rem;
   }
 
-  .user-info {
+  .find-friends-page .user-info {
     flex-direction: column;
     align-items: center;
     text-align: center;
@@ -248,31 +248,31 @@
   }
 
   /* Specific requirement: Avatar above name on mobile */
-  .user-info .user-avatar {
+  .find-friends-page .user-info .user-avatar {
     order: -1; /* Ensure avatar comes first */
     margin-bottom: 0.5rem;
   }
 
-  .user-info .user-details {
+  .find-friends-page .user-info .user-details {
     order: 1; /* User details come after avatar */
   }
 
-  .user-avatar {
+  .find-friends-page .user-avatar {
     width: 80px;
     height: 80px;
     margin: 0 auto;
   }
 
-  .user-details {
+  .find-friends-page .user-details {
     text-align: center;
   }
 
-  .user-name {
+  .find-friends-page .user-name {
     font-size: 1.1rem;
     margin-bottom: 0.25rem;
   }
 
-  .follow-button {
+  .find-friends-page .follow-button {
     width: 100%;
     padding: 12px 16px;
     font-size: 1rem;
@@ -281,7 +281,7 @@
     font-weight: 600;
   }
 
-  .follow-button:active {
+  .find-friends-page .follow-button:active {
     transform: scale(0.98);
   }
 }
@@ -292,12 +292,66 @@
     padding-left: 240px;
   }
 
-  .users-container {
+  .find-friends-page .users-container {
     max-width: 800px;
     padding: 0 1.5rem;
   }
 
-  .user-card {
+  .find-friends-page .user-card {
     max-width: 100%;
   }
 }
+
+/* Shared home theme: page-scoped surfaces and interaction states. */
+.find-friends-page { color: var(--app-text); font-family: var(--font-geist-sans), system-ui, sans-serif; font-size: 15px; line-height: 1.6; min-width: 0; min-height: 100dvh; padding-left: var(--sidebar-width); }
+.find-friends-page::before, .find-friends-page::after { content: none; }
+.find-friends-page :is(input, textarea, select) { color-scheme: dark; color: var(--app-text); background: var(--app-input); border-color: var(--app-border); border-radius: 9px; font-family: inherit; }
+.find-friends-page :is(input, textarea)::placeholder { color: var(--app-muted); opacity: .75; }
+.find-friends-page :is(input, textarea, select):focus { border-color: var(--app-accent); box-shadow: 0 0 0 3px var(--app-tint); }
+.find-friends-page :is(button, a, input, textarea, select):focus-visible { outline: 3px solid var(--app-accent); outline-offset: 3px; }
+.find-friends-page :is(button, .primary-button, .secondary-button, .text-link) { font-family: inherit; transition: color 160ms, background-color 160ms, border-color 160ms, box-shadow 160ms; }
+.find-friends-page :is(button, .primary-button, .secondary-button):disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.find-friends-page :is(.hero-title, .form-title, .page-title, .card-title) { color: var(--app-text); -webkit-text-fill-color: var(--app-text); background: none; text-shadow: none; letter-spacing: -.6px; }
+.find-friends-page :is(.hero-description, .form-subtitle, .post-date, .image-note, .empty-list-message, .loading-text) { color: var(--app-muted); }
+.find-friends-page :is(.primary-button, .save-button, .submit-button, .submit-button-enhanced, .create-button, .send-button, .hero-primary-button, .new-chat-button-large) { min-height: 44px; background: var(--app-primary-background); color: #fff; border: 1px solid var(--app-border-hover); border-radius: 9px; font-weight: 600; box-shadow: var(--app-shadow); }
+.find-friends-page :is(.primary-button, .save-button, .submit-button, .submit-button-enhanced, .create-button, .send-button, .hero-primary-button, .new-chat-button-large):hover:not(:disabled) { background: var(--app-primary-background-hover); color: #fff; border-color: var(--app-accent); transform: none; }
+.find-friends-page :is(.secondary-button, .cancel-button, .cancel-button-enhanced, .hero-secondary-button, .new-chat-button, .image-button, .message-button) { min-height: 44px; background: var(--app-tint); color: var(--app-accent); border: 1px solid var(--app-border); border-radius: 9px; }
+.find-friends-page :is(.secondary-button, .cancel-button, .cancel-button-enhanced, .hero-secondary-button, .new-chat-button, .image-button, .message-button):hover:not(:disabled) { background: var(--app-hover); color: var(--app-accent-hover); border-color: var(--app-border-hover); transform: none; }
+.find-friends-page :is(.tab-button, .nav-button) { color: var(--app-muted); border-color: var(--app-border); }
+.find-friends-page :is(.tab-button, .nav-button):hover { background: var(--app-hover); color: var(--app-accent-hover); transform: none; }
+.find-friends-page :is(.tab-button.active, .nav-button.active, .secondary-button.active) { background: var(--app-tint); color: var(--app-accent); border-color: var(--app-border-hover); }
+.find-friends-page :is(.error-message, .error-message-enhanced) { background: var(--app-danger-bg); color: var(--app-danger); border-color: var(--app-danger); }
+.find-friends-page .success-message { background: rgba(16,185,129,.14); color: #a7f3d0; border-color: rgba(110,231,183,.3); }
+.find-friends-page :is(.modal-content, .invite-modal) { background: var(--app-surface-solid); color: var(--app-text); border: 1px solid var(--app-border); border-radius: 14px; box-shadow: var(--app-shadow); max-width: calc(100vw - 32px); }
+.find-friends-page :is(.modal-overlay, .image-modal) { background: rgba(2,6,23,.82); backdrop-filter: blur(8px); }
+.find-friends-page :is(.modal-close, .close-button, .image-modal-close) { color: var(--app-muted); background: transparent; border-radius: 8px; }
+.find-friends-page :is(.modal-close, .close-button, .image-modal-close):hover { color: var(--app-accent-hover); background: var(--app-hover); }
+@media (max-width: 767px) {
+ .find-friends-page { padding-left: 0; padding-top: 80px; }
+ .find-friends-page :is(input, textarea, select) { font-size: 16px; }
+ .find-friends-page :is(.main-content, .users-container) { padding: 20px 16px 40px; max-width: 100%; min-width: 0; }
+ .find-friends-page :is(.form-actions, .form-actions-enhanced, .hero-actions) { flex-wrap: wrap; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .find-friends-page *, .find-friends-page *::before, .find-friends-page *::after { animation: none; transition: none; }
+}
+
+
+.find-friends-page .users-container { max-width: 1000px; margin: 0 auto; padding: 44px 48px 64px; }
+.find-friends-page .page-title { font-size: 30px; font-weight: 650; letter-spacing: -.8px; }
+.find-friends-page :is(.user-card,.request-card) { max-width: 100%; background: var(--app-surface); border: 1px solid var(--app-border); border-radius: 14px; padding: 20px; box-shadow: var(--app-shadow); gap: 16px; }
+.find-friends-page :is(.user-card,.request-card):hover { border-color: var(--app-border-hover); }
+.find-friends-page .user-avatar { background: var(--app-tint); color: var(--app-accent); border: 1px solid var(--app-border); }
+.find-friends-page .user-name { font-size: 15px; color: var(--app-text); }
+.find-friends-page .user-details { min-width: 0; overflow-wrap: anywhere; }
+.find-friends-page .follow-button { min-height: 44px; padding: 10px 16px; border: 1px solid var(--app-border-hover); border-radius: 9px; background: var(--app-primary-background); color: #fff; font-weight: 600; }
+.find-friends-page .follow-button:hover { background: var(--app-primary-background-hover); color: #fff; }
+.find-friends-page .follow-button.following { background: var(--app-tint); color: var(--app-accent); }
+.find-friends-page .follow-button.following:hover { background: var(--app-hover); color: var(--app-accent-hover); }
+.find-friends-page .follow-button.pending { background: rgba(245,158,11,.14); color: #fde68a; }
+.find-friends-page .follow-button.pending:hover { background: rgba(245,158,11,.22); color: #fef3c7; }
+.find-friends-page .accept-button { min-height: 44px; background: var(--app-primary-background); color: #fff; border-radius: 9px; }
+.find-friends-page .accept-button:hover { background: var(--app-primary-background-hover); }
+.find-friends-page .reject-button { min-height: 44px; background: var(--app-danger-bg); color: var(--app-danger); border-radius: 9px; }
+.find-friends-page .reject-button:hover { background: rgba(190,24,93,.28); color: #fecdd3; }
+@media (max-width: 767px) { .find-friends-page .users-container { padding: 20px 16px 40px; } .find-friends-page .tabs { overflow-x: auto; } .find-friends-page .tab-button { padding: 12px; white-space: nowrap; } }

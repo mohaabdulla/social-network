@@ -1,54 +1,6 @@
-.notificationContainer {
-  position: relative;
-  display: inline-block;
-}
-
-.bellButton {
-  background: none;
-  border: none;
-  cursor: pointer;
-  position: relative;
-  padding: 8px;
-  border-radius: 50%;
-  transition: background-color 0.2s ease;
-}
-
-.bellButton:hover {
-  background-color: rgba(0, 0, 0, 0.05);
-}
-
-.bellIcon {
-  width: 24px;
-  height: 24px;
-  color: #4a5568;
-}
-
-.badge {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background-color: #e53e3e;
-  color: white;
-  border-radius: 50%;
-  font-size: 10px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-}
-
-@media (max-width: 768px) {
-  .bellIcon {
-    width: 20px;
-    height: 20px;
-  }
-  
-  .badge {
-    min-width: 14px;
-    height: 14px;
-    font-size: 9px;
-  }
-} 
+.notificationContainer { position: relative; width: 100%; }
+.bellButton { position: relative; display: flex; align-items: center; width: 100%; text-align: left; color: var(--app-muted); }
+.bellButton:hover { background: var(--app-hover); color: var(--app-accent-hover); }
+.bellButton[aria-expanded='true'] { background: var(--app-tint); color: var(--app-accent); }
+.bellIcon { width: 21px; height: 21px; color: inherit; flex-shrink: 0; }
+.badge { display: flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; margin-left: auto; border-radius: 999px; background: var(--app-danger-bg); color: var(--app-danger); font-size: 11px !important; font-weight: 700; }

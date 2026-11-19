@@ -2,31 +2,31 @@
   padding: 2.5rem;
   height: 100%;
   overflow-y: auto;
-  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
   min-height: 100vh;
 }
 
 .invitations-header {
   margin-bottom: 2rem;
-  border-bottom: 1px solid #efefef;
+  border-bottom: 1px solid var(--app-border);
   padding-bottom: 1rem;
 }
 
 .invitations-header h1 {
   font-size: 1.8rem;
   margin: 0 0 0.5rem 0;
-  color: #333;
+  color: var(--app-text);
 }
 
 .invitations-header p {
-  color: #666;
+  color: var(--app-muted);
   font-size: 1rem;
   margin: 0;
 }
 
 .error-message {
-  background-color: #ffebee;
-  color: #d32f2f;
+  background-color: var(--app-surface);
+  color: var(--app-danger);
   padding: 0.8rem;
   border-radius: 8px;
   margin-bottom: 1.5rem;
@@ -34,8 +34,8 @@
 }
 
 .success-message {
-  background-color: #e8f5e9;
-  color: #2e7d32;
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #a7f3d0;
   padding: 0.8rem;
   border-radius: 8px;
   margin-bottom: 1.5rem;
@@ -50,7 +50,7 @@
 }
 
 .info-card {
-  background-color: #f8f8f8;
+  background-color: var(--app-surface);
   border-radius: 12px;
   padding: 1.5rem;
 }
@@ -58,13 +58,13 @@
 .info-card h3 {
   margin-top: 0;
   margin-bottom: 1rem;
-  color: #333;
+  color: var(--app-text);
   font-size: 1.2rem;
 }
 
 .info-card p {
   margin-bottom: 1rem;
-  color: #555;
+  color: var(--app-muted);
 }
 
 .info-card ul {
@@ -74,12 +74,12 @@
 
 .info-card li {
   margin-bottom: 0.5rem;
-  color: #555;
+  color: var(--app-muted);
 }
 
 .groups-navigation {
   grid-column: 1 / -1;
-  background-color: white;
+  background-color: var(--app-surface);
   border-radius: 12px;
   padding: 1.5rem;
   margin-top: 1rem;
@@ -94,8 +94,8 @@
 
 .nav-button {
   flex: 1;
-  background-color: #f0f0f0;
-  color: #555;
+  background-color: var(--app-surface);
+  color: var(--app-muted);
   border: none;
   border-radius: 8px;
   padding: 0.8rem 1rem;
@@ -106,14 +106,14 @@
 }
 
 .nav-button:hover {
-  background-color: #e0e0e0;
-  transform: translateY(-2px);
+  background-color: var(--app-surface);
+  transform: none;
 }
 
 .invitationsMainContainer {
   margin-left: var(--sidebar-width);
   padding: 40px 32px;
-  background: #f8fafc;
+  background: var(--app-surface);
   min-height: 100vh;
 }
 
@@ -124,13 +124,13 @@
 .invitationsTitle {
   font-size: 2.2rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--app-text);
   margin-bottom: 8px;
 }
 
 .invitationsSubtitle {
   font-size: 1.1rem;
-  color: #64748b;
+  color: var(--app-muted);
   margin-bottom: 0;
 }
 
@@ -141,13 +141,13 @@
 .invitationsSectionTitle {
   font-size: 1.3rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--app-muted);
   margin-bottom: 10px;
 }
 
 .invitationsDescription {
   font-size: 1rem;
-  color: #64748b;
+  color: var(--app-muted);
   margin-bottom: 18px;
 }
 
@@ -158,14 +158,12 @@
 }
 
 .invitationsCard {
-  background: linear-gradient(135deg,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(248, 250, 252, 0.95) 100%);
+  background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
   border-radius: 20px;
   box-shadow:
     0 8px 32px rgba(102, 126, 234, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(226, 232, 240, 0.6);
+  border: 1px solid var(--app-border);
   backdrop-filter: blur(20px);
   padding: 2rem 1.5rem;
   min-width: 280px;
@@ -186,13 +184,13 @@
 .invitationsCardTitle {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--app-text);
   margin-bottom: 8px;
 }
 
 .invitationsCardDesc {
   font-size: 0.98rem;
-  color: #64748b;
+  color: var(--app-muted);
   margin-bottom: 16px;
 }
 
@@ -203,8 +201,8 @@
 }
 
 .invitationsAcceptButton {
-  background: linear-gradient(90deg, #38a169 0%, #2f855a 100%);
-  color: #fff;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--app-text);
   border: none;
   border-radius: 8px;
   padding: 8px 22px;
@@ -215,12 +213,12 @@
 }
 
 .invitationsAcceptButton:hover {
-  background: linear-gradient(90deg, #2f855a 0%, #38a169 100%);
+  background: rgba(16, 185, 129, 0.14);
 }
 
 .invitationsRejectButton {
-  background: linear-gradient(90deg, #e53e3e 0%, #c53030 100%);
-  color: #fff;
+  background: var(--app-danger-bg);
+  color: var(--app-text);
   border: none;
   border-radius: 8px;
   padding: 8px 22px;
@@ -231,7 +229,7 @@
 }
 
 .invitationsRejectButton:hover {
-  background: linear-gradient(90deg, #c53030 0%, #e53e3e 100%);
+  background: var(--app-danger-bg);
 }
 
 @media (max-width: 900px) {

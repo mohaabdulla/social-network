@@ -2,9 +2,21 @@
 
 import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
-import './home.css'
+import Link from 'next/link'
+import {
+  ArrowUpRightIcon,
+  ChatBubbleLeftRightIcon,
+  NewspaperIcon,
+  PencilSquareIcon,
+  PhotoIcon,
+  PlusIcon,
+  TrashIcon,
+  UserGroupIcon,
+  UsersIcon,
+  XMarkIcon,
+} from '@heroicons/react/24/outline'
+import './home-design.css'
 import Sidebar from '../../components/Sidebar'
-import Post from '../../components/Post'
 import { WebSocketClient } from '../webscoket/websocket'
 import { redirectBasedOnSession } from '../../utils/session'
 
@@ -398,43 +410,54 @@ export default function Home() {
     return text.substring(0, maxLength) + '...'
   }
 
-  if (loading) return <div className="home-page">Loading...</div>
-  if (error) return <div className="home-page">Error: {error}</div>
+  if (loading) return <div className="home-page home-feed-page"><div className="home-state" role="status"><span className="loading-spinner" aria-hidden="true" />Loading your feed...</div></div>
+  if (error) return <div className="home-page home-feed-page"><div className="home-state home-error" role="alert">Error: {error}</div></div>
 
   return (
-    <div className="home-page">
+    <div className="home-page home-feed-page">
       <Sidebar activePage="home" />
       
       <main className="main-content">
+        <header className="home-heading">
+          <div>
+            <p className="home-eyebrow">YOUR EVERYDAY CONNECTIONS</p>
+            <h1>Home</h1>
+            <p className="home-greeting">Good to see you{username ? `, ${username}` : ''}. Catch up with your people.</p>
+          </div>
+          <Link href="/profile" className="home-profile-link" aria-label="View your profile">
+            {username.charAt(0).toUpperCase() || 'U'}
+          </Link>
+        </header>
         <div className="dashboard">
-          <div className="card feed-card">
+          <section className="card feed-card" aria-labelledby="feed-title">
             <div className="feed-header">
-              <h2 className="card-title">Your Feed</h2>
+              <div>
+                <h2 id="feed-title" className="card-title">Your feed</h2>
+                <p className="feed-description">The latest thoughts, moments, and conversations.</p>
+              </div>
               <button 
                 className="primary-button create-post-btn" 
                 onClick={navigateToCreatePost}
               >
-                <span className="create-post-icon">✏️</span>
-                Create New Post
+                <PlusIcon className="home-icon" aria-hidden="true" />
+                Create post
               </button>
             </div>
             
             <div className="posts-container">
               {postsLoading ? (
-                <div className="loading-posts">
-                  <div className="loading-spinner"></div>
+                <div className="loading-posts" role="status">
+                  <div className="loading-spinner" aria-hidden="true"></div>
                   <p>Loading posts...</p>
                 </div>
               ) : posts.length > 0 ? (
                 posts.map(post => (
                   <article key={post.id} className="post-card">
                     <header className="post-header">
-                      <div 
+                      <button
+                        type="button"
                         className="post-author" 
                         onClick={() => router.push(`/profile/${post.userId}`)}
-                        role="button"
-                        tabIndex={0}
-                        style={{ cursor: 'pointer' }}
                       >
                         <div className="author-avatar">
                           {post.author.avatar ? (
@@ -457,7 +480,7 @@ export default function Home() {
                             {formatDate(post.createdAt)}
                           </time>
                         </div>
-                      </div>
+                      </button>
                       
                       {post.userId === userId && (
                         <div className="post-actions">
@@ -466,7 +489,7 @@ export default function Home() {
                             className="edit-post-btn"
                             title="Edit post"
                           >
-                            <span className="action-icon">✏️</span>
+                            <PencilSquareIcon className="home-icon" aria-hidden="true" />
                             Edit
                           </button>
                           <button 
@@ -474,7 +497,7 @@ export default function Home() {
                             className="delete-post-btn"
                             title="Delete post"
                           >
-                            <span className="action-icon">🗑️</span>
+                            <TrashIcon className="home-icon" aria-hidden="true" />
                             Delete
                           </button>
                         </div>
@@ -536,8 +559,10 @@ export default function Home() {
                         <button 
                           className={`interaction-btn comments-btn ${post.showComments ? 'active' : ''}`}
                           onClick={() => toggleComments(post.id)}
+                          aria-expanded={!!post.showComments}
+                          aria-controls={`comments-${post.id}`}
                         >
-                          <span className="interaction-icon">💬</span>
+                          <ChatBubbleLeftRightIcon className="home-icon" aria-hidden="true" />
                           <span className="interaction-text">
                             {post.showComments ? 'Hide Comments' : `Comments ${post.comments?.length ? `(${post.comments.length})` : ''}`}
                           </span>
@@ -545,7 +570,7 @@ export default function Home() {
                       </div>
                       
                       {post.showComments && (
-                        <div className="comments-section">
+                        <div id={`comments-${post.id}`} className="comments-section">
                           <div className="comments-header">
                             <h4 className="comments-title">
                               Comments {post.comments?.length ? `(${post.comments.length})` : ''}
@@ -614,6 +639,7 @@ export default function Home() {
                                 </div>
                                 <div className="comment-input-wrapper">
                                   <textarea
+                                    aria-label="Write a comment"
                                     value={newComments[post.id] || ''}
                                     onChange={(e) => setNewComments(prev => ({
                                       ...prev,
@@ -629,12 +655,12 @@ export default function Home() {
                                       <input
                                         type="file"
                                         accept="image/*"
-                                        style={{ display: 'none' }}
+                                        className="home-visually-hidden comment-file-input"
                                         id={`comment-file-${post.id}`}
                                         onChange={(e) => handleCommentFileChange(post.id, e)}
                                       />
-                                      <label htmlFor={`comment-file-${post.id}`} className="comment-image-button" title="Add image">
-                                        <span className="image-icon">📷</span>
+                                      <label htmlFor={`comment-file-${post.id}`} className="comment-image-button" title="Add image" aria-label="Add image to comment">
+                                        <PhotoIcon className="home-icon" aria-hidden="true" />
                                       </label>
                                       <div className="comment-char-count">
                                         {(newComments[post.id] || '').length}/100
@@ -676,8 +702,9 @@ export default function Home() {
                                         className="remove-image-button"
                                         onClick={() => setCommentImageFiles(prev => ({...prev, [post.id]: null}))}
                                         title="Remove image"
+                                        aria-label="Remove attached image"
                                       >
-                                        ✕
+                                        <XMarkIcon className="home-icon" aria-hidden="true" />
                                       </button>
                                     </div>
                                   </div>
@@ -692,9 +719,9 @@ export default function Home() {
                 ))
               ) : (
                 <div className="empty-feed">
-                  <div className="empty-feed-icon">📝</div>
-                  <h3>No posts yet</h3>
-                  <p>Start connecting with friends and sharing your thoughts!</p>
+                  <div className="empty-feed-icon"><NewspaperIcon aria-hidden="true" /></div>
+                  <h3>A fresh start for your feed</h3>
+                  <p>Share a thought, a small moment, or something worth talking about.</p>
                   <button 
                     className="primary-button"
                     onClick={navigateToCreatePost}
@@ -704,8 +731,26 @@ export default function Home() {
                 </div>
               )}
             </div>
-          </div>
-          
+          </section>
+          <aside className="home-aside" aria-label="Explore your community">
+            <section className="community-card">
+              <div className="community-card-icon"><UserGroupIcon aria-hidden="true" /></div>
+              <p className="home-eyebrow">BETTER TOGETHER</p>
+              <h2>A little more connected.</h2>
+              <p>Your next good conversation starts with the people around you.</p>
+              <Link href="/find-friends" className="community-link">
+                <UsersIcon className="home-icon" aria-hidden="true" />
+                <span>Find your people<small>Meet someone new</small></span>
+                <ArrowUpRightIcon className="home-icon" aria-hidden="true" />
+              </Link>
+              <Link href="/groups" className="community-link">
+                <UserGroupIcon className="home-icon" aria-hidden="true" />
+                <span>Explore groups<small>Connect over shared interests</small></span>
+                <ArrowUpRightIcon className="home-icon" aria-hidden="true" />
+              </Link>
+            </section>
+            <p className="home-aside-note">A place for your people.</p>
+          </aside>
         </div>
       </main>
     </div>

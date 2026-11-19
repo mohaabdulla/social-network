@@ -56,6 +56,8 @@ export default function Sidebar({ activePage }: { activePage: string }) {
                     className="mobile-menu-toggle"
                     onClick={toggleMobileMenu}
                     aria-label="Toggle navigation menu"
+                    aria-expanded={isMobileMenuOpen}
+                    aria-controls="site-navigation"
                 >
                     <div className={`hamburger ${isMobileMenuOpen ? 'active' : ''}`}>
                         <span></span>
@@ -70,12 +72,12 @@ export default function Sidebar({ activePage }: { activePage: string }) {
                 <div className="mobile-overlay" onClick={closeMobileMenu}></div>
             )}
 
-            <div className={`sidebar ${isMobile && isMobileMenuOpen ? 'mobile-open' : ''}`}>
+            <div id="site-navigation" className={`sidebar ${isMobile && isMobileMenuOpen ? 'mobile-open' : ''}`}>
                 <div className="sidebar-logo">
                     <h2>SOCIAL NETWORK</h2>
                 </div>
-            <nav className="sidebar-nav">
-                <Link href="/home" onClick={closeMobileMenu}>
+            <nav className="sidebar-nav" aria-label="Main navigation">
+                <Link href="/home" onClick={closeMobileMenu} aria-current={activePage === 'home' ? 'page' : undefined}>
                     <div className={`sidebar-item ${activePage === 'home' ? 'active' : ''}`}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -85,7 +87,7 @@ export default function Sidebar({ activePage }: { activePage: string }) {
                     </div>
                 </Link>
 
-                <Link href="/profile" onClick={closeMobileMenu}>
+                <Link href="/profile" onClick={closeMobileMenu} aria-current={activePage === 'profile' ? 'page' : undefined}>
                     <div className={`sidebar-item ${activePage === 'profile' ? 'active' : ''}`}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -95,7 +97,7 @@ export default function Sidebar({ activePage }: { activePage: string }) {
                     </div>
                 </Link>
 
-                <Link href="/find-friends" onClick={closeMobileMenu}>
+                <Link href="/find-friends" onClick={closeMobileMenu} aria-current={activePage === 'friends' ? 'page' : undefined}>
                     <div className={`sidebar-item ${activePage === 'friends' ? 'active' : ''}`}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -107,7 +109,7 @@ export default function Sidebar({ activePage }: { activePage: string }) {
                     </div>
                 </Link>
 
-                <Link href="/chat" onClick={closeMobileMenu}>
+                <Link href="/chat" onClick={closeMobileMenu} aria-current={activePage === 'chat' ? 'page' : undefined}>
                     <div className={`sidebar-item ${activePage === 'chat' ? 'active' : ''}`}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -116,7 +118,7 @@ export default function Sidebar({ activePage }: { activePage: string }) {
                     </div>
                 </Link>
 
-                <Link href="/groups" onClick={closeMobileMenu}>
+                <Link href="/groups" onClick={closeMobileMenu} aria-current={activePage === 'groups' ? 'page' : undefined}>
                     <div className={`sidebar-item ${activePage === 'groups' ? 'active' : ''}`}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path>
@@ -128,20 +130,17 @@ export default function Sidebar({ activePage }: { activePage: string }) {
                     </div>
                 </Link>
 
-                <div className={`sidebar-item ${activePage === 'notifications' ? 'active' : ''}`}>
-                    <NotificationBell />
-                    <span>Notifications</span>
-                </div>
+                <NotificationBell />
 
                 <div className="sidebar-footer">
-                    <div className="sidebar-item logout-item" onClick={() => { handleLogout(); closeMobileMenu(); }}>
+                    <button type="button" className="sidebar-item logout-item" onClick={() => { handleLogout(); closeMobileMenu(); }}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                             <polyline points="16 17 21 12 16 7"></polyline>
                             <line x1="21" y1="12" x2="9" y2="12"></line>
                         </svg>
                         <span>Logout</span>
-                    </div>
+                    </button>
                 </div>
             </nav>
         </div>

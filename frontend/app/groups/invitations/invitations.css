@@ -1,9 +1,9 @@
 /* Enhanced Invitations Page - Creative & Modern Design */
 
 /* Hero Section Styles */
-.invitations-hero-section {
+.groups-invitations-page .invitations-hero-section {
   position: relative;
-  background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+  background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
   border-radius: 24px;
   overflow: hidden;
   margin-bottom: 2rem;
@@ -12,7 +12,7 @@
   align-items: center;
 }
 
-.hero-background {
+.groups-invitations-page .hero-background {
   position: absolute;
   top: 0;
   left: 0;
@@ -21,29 +21,28 @@
   overflow: hidden;
 }
 
-.hero-pattern {
+.groups-invitations-page .hero-pattern {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: 
-    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  background-image:
+    linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
   animation: patternFloat 20s ease-in-out infinite;
 }
 
-.hero-gradient {
+.groups-invitations-page .hero-gradient {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(45deg, rgba(236, 72, 153, 0.8), rgba(190, 24, 93, 0.8));
+  background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
   backdrop-filter: blur(1px);
 }
 
-.hero-content {
+.groups-invitations-page .hero-content {
   position: relative;
   z-index: 2;
   display: flex;
@@ -54,12 +53,12 @@
   gap: 2rem;
 }
 
-.hero-text {
+.groups-invitations-page .hero-text {
   flex: 1;
-  color: white;
+  color: var(--app-text);
 }
 
-.hero-title {
+.groups-invitations-page .hero-title {
   font-size: 2.5rem;
   font-weight: 700;
   margin: 0 0 1rem 0;
@@ -69,12 +68,12 @@
   line-height: 1.2;
 }
 
-.title-icon {
+.groups-invitations-page .title-icon {
   font-size: 2rem;
   animation: sparkle 2s ease-in-out infinite;
 }
 
-.hero-description {
+.groups-invitations-page .hero-description {
   font-size: 1.125rem;
   margin: 0 0 1.5rem 0;
   opacity: 0.95;
@@ -82,51 +81,51 @@
   max-width: 500px;
 }
 
-.hero-stats {
+.groups-invitations-page .hero-stats {
   display: flex;
   align-items: center;
   gap: 1.5rem;
   margin-top: 1rem;
 }
 
-.stat-item {
+.groups-invitations-page .stat-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-.stat-number {
+.groups-invitations-page .stat-number {
   font-size: 1.75rem;
   font-weight: 700;
   line-height: 1;
   margin-bottom: 0.25rem;
 }
 
-.stat-label {
+.groups-invitations-page .stat-label {
   font-size: 0.875rem;
   opacity: 0.8;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
-.stat-divider {
+.groups-invitations-page .stat-divider {
   width: 1px;
   height: 40px;
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--app-surface);
 }
 
-.hero-actions {
+.groups-invitations-page .hero-actions {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   align-items: flex-end;
 }
 
-.hero-primary-button {
-  background: rgba(255, 255, 255, 0.2);
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  color: white;
+.groups-invitations-page .hero-primary-button {
+  background: var(--app-surface);
+  border: 2px solid var(--app-border);
+  color: var(--app-text);
   padding: 1rem 2rem;
   border-radius: 16px;
   font-size: 1rem;
@@ -141,47 +140,47 @@
   overflow: hidden;
 }
 
-.hero-primary-button::before {
+.groups-invitations-page .hero-primary-button::before {
   content: '';
   position: absolute;
   top: 0;
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background: var(--app-primary-background);
   transition: left 0.5s;
 }
 
-.hero-primary-button:hover::before {
+.groups-invitations-page .hero-primary-button:hover::before {
   left: 100%;
 }
 
-.hero-primary-button:hover {
-  background: rgba(255, 255, 255, 0.3);
-  border-color: rgba(255, 255, 255, 0.5);
-  transform: translateY(-2px);
+.groups-invitations-page .hero-primary-button:hover {
+  background: var(--app-surface);
+  border-color: var(--app-border);
+  transform: none;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-.button-icon {
+.groups-invitations-page .button-icon {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--app-surface);
   transition: transform 0.3s ease;
 }
 
-.hero-primary-button:hover .button-icon {
-  transform: rotate(90deg);
+.groups-invitations-page .hero-primary-button:hover .button-icon {
+  transform: none;
 }
 
-.hero-secondary-button {
+.groups-invitations-page .hero-secondary-button {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: white;
+  border: 1px solid var(--app-border);
+  color: var(--app-text);
   padding: 0.75rem 1.25rem;
   border-radius: 12px;
   font-size: 0.875rem;
@@ -194,20 +193,20 @@
   backdrop-filter: blur(5px);
 }
 
-.hero-secondary-button:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.5);
-  transform: translateY(-1px);
+.groups-invitations-page .hero-secondary-button:hover {
+  background: var(--app-surface);
+  border-color: var(--app-border);
+  transform: none;
 }
 
 /* Enhanced Content Section */
-.invitations-content-section {
+.groups-invitations-page .invitations-content-section {
   margin-top: 0;
 }
 
 /* Enhanced Messages */
-.error-message-enhanced,
-.success-message-enhanced {
+.groups-invitations-page .error-message-enhanced,
+.groups-invitations-page .success-message-enhanced {
   border-radius: 16px;
   padding: 1.5rem;
   margin-bottom: 2rem;
@@ -217,54 +216,54 @@
   animation: messageSlideIn 0.3s ease-out;
 }
 
-.error-message-enhanced {
-  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
-  border: 1px solid #fecaca;
+.groups-invitations-page .error-message-enhanced {
+  background: var(--app-danger-bg);
+  border: 1px solid var(--app-danger);
 }
 
-.success-message-enhanced {
-  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-  border: 1px solid #bbf7d0;
+.groups-invitations-page .success-message-enhanced {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid var(--app-border);
 }
 
-.error-icon,
-.success-icon {
+.groups-invitations-page .error-icon,
+.groups-invitations-page .success-icon {
   font-size: 1.5rem;
   flex-shrink: 0;
 }
 
-.error-content h4,
-.success-content h4 {
+.groups-invitations-page .error-content h4,
+.groups-invitations-page .success-content h4 {
   font-size: 1rem;
   font-weight: 600;
   margin: 0 0 0.25rem 0;
 }
 
-.error-content h4 {
-  color: #dc2626;
+.groups-invitations-page .error-content h4 {
+  color: var(--app-danger);
 }
 
-.success-content h4 {
-  color: #16a34a;
+.groups-invitations-page .success-content h4 {
+  color: #a7f3d0;
 }
 
-.error-content p,
-.success-content p {
+.groups-invitations-page .error-content p,
+.groups-invitations-page .success-content p {
   font-size: 0.875rem;
   margin: 0;
   line-height: 1.5;
 }
 
-.error-content p {
-  color: #991b1b;
+.groups-invitations-page .error-content p {
+  color: var(--app-danger);
 }
 
-.success-content p {
-  color: #15803d;
+.groups-invitations-page .success-content p {
+  color: #a7f3d0;
 }
 
 /* Enhanced Loading State */
-.loading-state {
+.groups-invitations-page .loading-state {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -273,57 +272,57 @@
   text-align: center;
 }
 
-.loading-spinner {
+.groups-invitations-page .loading-spinner {
   margin-bottom: 1.5rem;
 }
 
-.spinner {
+.groups-invitations-page .spinner {
   width: 50px;
   height: 50px;
-  border: 3px solid #f3f3f3;
-  border-top: 3px solid #ec4899;
+  border: 3px solid var(--app-border);
+  border-top: 3px solid var(--app-border);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
 
-.loading-state h3 {
-  color: #000000;
+.groups-invitations-page .loading-state h3 {
+  color: var(--app-text);
   font-size: 1.25rem;
   font-weight: 600;
   margin: 0 0 0.5rem 0;
 }
 
-.loading-state p {
+.groups-invitations-page .loading-state p {
   color: var(--text-secondary);
   font-size: 0.875rem;
   margin: 0;
 }
 
 /* Enhanced Empty State */
-.empty-state-enhanced {
+.groups-invitations-page .empty-state-enhanced {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   padding: 4rem 2rem;
-  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+  background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
   border-radius: 24px;
   position: relative;
   overflow: hidden;
 }
 
-.empty-illustration {
+.groups-invitations-page .empty-illustration {
   position: relative;
   margin-bottom: 2rem;
 }
 
-.empty-icon {
-  color: #ec4899;
+.groups-invitations-page .empty-icon {
+  color: var(--app-text);
   opacity: 0.8;
   animation: float 3s ease-in-out infinite;
 }
 
-.empty-sparkles {
+.groups-invitations-page .empty-sparkles {
   position: absolute;
   top: 0;
   left: 0;
@@ -332,42 +331,42 @@
   pointer-events: none;
 }
 
-.sparkle {
+.groups-invitations-page .sparkle {
   position: absolute;
   font-size: 1.5rem;
   animation: sparkleFloat 4s ease-in-out infinite;
 }
 
-.sparkle-1 {
+.groups-invitations-page .sparkle-1 {
   top: 10%;
   left: 20%;
   animation-delay: 0s;
 }
 
-.sparkle-2 {
+.groups-invitations-page .sparkle-2 {
   top: 20%;
   right: 15%;
   animation-delay: 1.5s;
 }
 
-.sparkle-3 {
+.groups-invitations-page .sparkle-3 {
   bottom: 15%;
   left: 15%;
   animation-delay: 3s;
 }
 
-.empty-content h3 {
-  color: #000000;
+.groups-invitations-page .empty-content h3 {
+  color: var(--app-text);
   font-size: 1.75rem;
   font-weight: 700;
   margin: 0 0 1rem 0;
-  background: linear-gradient(135deg, #ec4899, #be185d);
+  background: none;
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  -webkit-text-fill-color: var(--app-text);
   background-clip: text;
 }
 
-.empty-content p {
+.groups-invitations-page .empty-content p {
   color: var(--text-secondary);
   font-size: 1.125rem;
   margin: 0 0 2rem 0;
@@ -375,17 +374,17 @@
   max-width: 500px;
 }
 
-.empty-actions {
+.groups-invitations-page .empty-actions {
   display: flex;
   gap: 1rem;
   justify-content: center;
   flex-wrap: wrap;
 }
 
-.empty-primary-button {
-  background: linear-gradient(135deg, #ec4899, #be185d);
+.groups-invitations-page .empty-primary-button {
+  background: var(--app-primary-background);
   border: none;
-  color: white;
+  color: var(--app-text);
   padding: 1rem 2rem;
   border-radius: 16px;
   font-size: 1rem;
@@ -400,17 +399,17 @@
   box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
 }
 
-.empty-primary-button:hover {
-  transform: translateY(-2px);
+.groups-invitations-page .empty-primary-button:hover {
+  transform: none;
   box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
 }
 
 /* Invitations Showcase */
-.invitations-showcase {
+.groups-invitations-page .invitations-showcase {
   margin-top: 1rem;
 }
 
-.section-header {
+.groups-invitations-page .section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -418,65 +417,65 @@
   padding: 0 0.5rem;
 }
 
-.section-title {
-  color: #000000;
+.groups-invitations-page .section-title {
+  color: var(--app-text);
   font-size: 1.5rem;
   font-weight: 700;
   margin: 0;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #334155, #64748b);
+  background: none;
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  -webkit-text-fill-color: var(--app-text);
   background-clip: text;
 }
 
-.section-icon {
+.groups-invitations-page .section-icon {
   font-size: 1.25rem;
 }
 
-.section-badge {
-  background: rgba(236, 72, 153, 0.1);
-  border: 1px solid rgba(236, 72, 153, 0.2);
+.groups-invitations-page .section-badge {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
   border-radius: 12px;
   padding: 0.375rem 0.75rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #ec4899;
+  color: var(--app-text);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 /* Enhanced Grids */
-.invitations-grid,
-.requests-grid {
+.groups-invitations-page .invitations-grid,
+.groups-invitations-page .requests-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 1.5rem;
   margin-top: 1rem;
 }
 
-.invitation-card-enhanced,
-.request-card-enhanced {
+.groups-invitations-page .invitation-card-enhanced,
+.groups-invitations-page .request-card-enhanced {
   position: relative;
-  background: white;
+  background: var(--app-surface);
   border-radius: 20px;
   overflow: hidden;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  animation: cardSlideIn 0.6s ease-out forwards;
-  opacity: 0;
-  transform: translateY(20px);
-  border: 1px solid #e2e8f0;
+  animation: none;
+  opacity: 1;
+  transform: none;
+  border: 1px solid var(--app-border);
 }
 
-.invitation-card-enhanced:hover,
-.request-card-enhanced:hover {
-  transform: translateY(-8px) scale(1.02);
+.groups-invitations-page .invitation-card-enhanced:hover,
+.groups-invitations-page .request-card-enhanced:hover {
+  transform: none;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
-.card-background {
+.groups-invitations-page .card-background {
   position: absolute;
   top: 0;
   left: 0;
@@ -485,33 +484,33 @@
   overflow: hidden;
 }
 
-.card-pattern {
+.groups-invitations-page .card-pattern {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 60%;
-  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+  background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
   opacity: 0.5;
 }
 
-.card-glow {
+.groups-invitations-page .card-glow {
   position: absolute;
   top: -50%;
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, transparent 70%);
+  background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
   opacity: 0;
   transition: opacity 0.3s ease;
 }
 
-.invitation-card-enhanced:hover .card-glow,
-.request-card-enhanced:hover .card-glow {
+.groups-invitations-page .invitation-card-enhanced:hover .card-glow,
+.groups-invitations-page .request-card-enhanced:hover .card-glow {
   opacity: 1;
 }
 
-.card-content {
+.groups-invitations-page .card-content {
   position: relative;
   z-index: 2;
   padding: 1.5rem;
@@ -520,16 +519,16 @@
   flex-direction: column;
 }
 
-.invitation-header,
-.request-header {
+.groups-invitations-page .invitation-header,
+.groups-invitations-page .request-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 1rem;
 }
 
-.group-avatar-enhanced,
-.user-avatar-enhanced {
+.groups-invitations-page .group-avatar-enhanced,
+.groups-invitations-page .user-avatar-enhanced {
   position: relative;
   width: 60px;
   height: 60px;
@@ -538,30 +537,30 @@
   justify-content: center;
 }
 
-.avatar-background {
+.groups-invitations-page .avatar-background {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, #ec4899, #be185d);
+  background: var(--app-gradient);
   border-radius: 16px;
   transform: rotate(45deg);
 }
 
-.avatar-letter {
+.groups-invitations-page .avatar-letter {
   position: relative;
   z-index: 2;
-  color: white;
+  color: var(--app-text);
   font-size: 1.5rem;
   font-weight: 700;
 }
 
-.avatar-placeholder-enhanced {
+.groups-invitations-page .avatar-placeholder-enhanced {
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, #ec4899, #be185d);
-  color: white;
+  background: var(--app-gradient);
+  color: var(--app-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -572,7 +571,7 @@
   z-index: 2;
 }
 
-.user-avatar-enhanced img {
+.groups-invitations-page .user-avatar-enhanced img {
   width: 60px;
   height: 60px;
   border-radius: 16px;
@@ -581,22 +580,22 @@
   z-index: 2;
 }
 
-.avatar-ring {
+.groups-invitations-page .avatar-ring {
   position: absolute;
   top: -3px;
   left: -3px;
   right: -3px;
   bottom: -3px;
-  border: 2px solid rgba(236, 72, 153, 0.3);
+  border: 2px solid var(--app-border);
   border-radius: 18px;
   transform: rotate(45deg);
   animation: ringPulse 2s ease-in-out infinite;
 }
 
-.invitation-badge,
-.request-badge {
-  background: rgba(236, 72, 153, 0.1);
-  border: 1px solid rgba(236, 72, 153, 0.2);
+.groups-invitations-page .invitation-badge,
+.groups-invitations-page .request-badge {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
   border-radius: 12px;
   padding: 0.5rem 0.75rem;
   display: flex;
@@ -604,30 +603,30 @@
   gap: 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #ec4899;
+  color: var(--app-text);
 }
 
-.badge-icon {
+.groups-invitations-page .badge-icon {
   font-size: 1rem;
 }
 
-.invitation-details,
-.request-details {
+.groups-invitations-page .invitation-details,
+.groups-invitations-page .request-details {
   flex: 1;
   margin-bottom: 1rem;
 }
 
-.group-title-enhanced,
-.user-name-enhanced {
-  color: #000000;
+.groups-invitations-page .group-title-enhanced,
+.groups-invitations-page .user-name-enhanced {
+  color: var(--app-text);
   font-size: 1.25rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
   line-height: 1.3;
 }
 
-.invitation-meta-enhanced,
-.request-meta-enhanced {
+.groups-invitations-page .invitation-meta-enhanced,
+.groups-invitations-page .request-meta-enhanced {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -636,29 +635,29 @@
   line-height: 1.4;
 }
 
-.inviter,
-.group-name {
+.groups-invitations-page .inviter,
+.groups-invitations-page .group-name {
   font-weight: 500;
 }
 
-.date {
+.groups-invitations-page .date {
   color: var(--text-muted);
   font-size: 0.75rem;
 }
 
-.invitation-actions-enhanced,
-.request-actions-enhanced {
+.groups-invitations-page .invitation-actions-enhanced,
+.groups-invitations-page .request-actions-enhanced {
   display: flex;
   gap: 0.75rem;
   justify-content: center;
   padding-top: 1rem;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--app-border);
 }
 
-.accept-button-enhanced,
-.approve-button-enhanced,
-.decline-button-enhanced,
-.reject-button-enhanced {
+.groups-invitations-page .accept-button-enhanced,
+.groups-invitations-page .approve-button-enhanced,
+.groups-invitations-page .decline-button-enhanced,
+.groups-invitations-page .reject-button-enhanced {
   flex: 1;
   padding: 0.75rem 1rem;
   border-radius: 12px;
@@ -674,50 +673,50 @@
   overflow: hidden;
 }
 
-.accept-button-enhanced,
-.approve-button-enhanced {
-  background: linear-gradient(135deg, #10b981, #059669);
+.groups-invitations-page .accept-button-enhanced,
+.groups-invitations-page .approve-button-enhanced {
+  background: rgba(16, 185, 129, 0.14);
   border: none;
-  color: white;
+  color: var(--app-text);
   box-shadow: 0 2px 10px rgba(16, 185, 129, 0.2);
 }
 
-.decline-button-enhanced,
-.reject-button-enhanced {
-  background: white;
-  border: 2px solid #e2e8f0;
-  color: #64748b;
+.groups-invitations-page .decline-button-enhanced,
+.groups-invitations-page .reject-button-enhanced {
+  background: var(--app-surface);
+  border: 2px solid var(--app-border);
+  color: var(--app-muted);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-.accept-button-enhanced:hover,
-.approve-button-enhanced:hover {
-  transform: translateY(-2px);
+.groups-invitations-page .accept-button-enhanced:hover,
+.groups-invitations-page .approve-button-enhanced:hover {
+  transform: none;
   box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
 }
 
-.decline-button-enhanced:hover,
-.reject-button-enhanced:hover {
-  border-color: #ef4444;
-  color: #ef4444;
-  transform: translateY(-2px);
+.groups-invitations-page .decline-button-enhanced:hover,
+.groups-invitations-page .reject-button-enhanced:hover {
+  border-color: var(--app-danger);
+  color: var(--app-danger);
+  transform: none;
   box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
 }
 
-.accept-button-enhanced:disabled,
-.approve-button-enhanced:disabled,
-.decline-button-enhanced:disabled,
-.reject-button-enhanced:disabled {
+.groups-invitations-page .accept-button-enhanced:disabled,
+.groups-invitations-page .approve-button-enhanced:disabled,
+.groups-invitations-page .decline-button-enhanced:disabled,
+.groups-invitations-page .reject-button-enhanced:disabled {
   opacity: 0.7;
   cursor: not-allowed;
   transform: none;
 }
 
-.button-spinner {
+.groups-invitations-page .button-spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top: 2px solid white;
+  border: 2px solid var(--app-border);
+  border-top: 2px solid var(--app-border);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -775,19 +774,20 @@
 
 /* Mobile responsive styles */
 @media (max-width: 767px) {
-  .home-page {
+  .groups-invitations-page {
     padding-left: 0;
     padding-top: 80px;
   }
 
-  .main-content {
+  .groups-invitations-page .main-content {
     padding: 1rem;
     width: 100%;
     max-width: 100%;
     margin: 0;
   }
 
-  .card, .feed-card {
+  .groups-invitations-page .card,
+.groups-invitations-page .feed-card {
     margin: 0;
     padding: 1rem;
     border-radius: 16px;
@@ -797,45 +797,45 @@
   }
 
   /* Hero Section Mobile */
-  .invitations-hero-section {
+  .groups-invitations-page .invitations-hero-section {
     min-height: 200px;
     margin-bottom: 1.5rem;
   }
 
-  .hero-content {
+  .groups-invitations-page .hero-content {
     flex-direction: column;
     text-align: center;
     padding: 1.5rem;
     gap: 1.5rem;
   }
 
-  .hero-title {
+  .groups-invitations-page .hero-title {
     font-size: 1.75rem;
   }
 
-  .hero-description {
+  .groups-invitations-page .hero-description {
     font-size: 1rem;
     max-width: none;
   }
 
-  .hero-stats {
+  .groups-invitations-page .hero-stats {
     justify-content: center;
     gap: 1rem;
   }
 
-  .hero-actions {
+  .groups-invitations-page .hero-actions {
     align-items: center;
     width: 100%;
   }
 
-  .hero-primary-button {
+  .groups-invitations-page .hero-primary-button {
     width: 100%;
     max-width: 280px;
     justify-content: center;
     min-height: 48px;
   }
 
-  .hero-secondary-button {
+  .groups-invitations-page .hero-secondary-button {
     width: 100%;
     max-width: 200px;
     justify-content: center;
@@ -843,87 +843,87 @@
   }
 
   /* Content Mobile */
-  .section-header {
+  .groups-invitations-page .section-header {
     flex-direction: column;
     gap: 0.75rem;
     align-items: flex-start;
   }
 
-  .section-title {
+  .groups-invitations-page .section-title {
     font-size: 1.25rem;
   }
 
-  .invitations-grid,
-  .requests-grid {
+  .groups-invitations-page .invitations-grid,
+.groups-invitations-page .requests-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 
-  .invitation-card-enhanced,
-  .request-card-enhanced {
+  .groups-invitations-page .invitation-card-enhanced,
+.groups-invitations-page .request-card-enhanced {
     border-radius: 16px;
   }
 
-  .card-content {
+  .groups-invitations-page .card-content {
     padding: 1.25rem;
   }
 
-  .group-avatar-enhanced,
-  .user-avatar-enhanced {
+  .groups-invitations-page .group-avatar-enhanced,
+.groups-invitations-page .user-avatar-enhanced {
     width: 50px;
     height: 50px;
   }
 
-  .avatar-letter,
-  .avatar-placeholder-enhanced {
+  .groups-invitations-page .avatar-letter,
+.groups-invitations-page .avatar-placeholder-enhanced {
     font-size: 1.25rem;
   }
 
-  .user-avatar-enhanced img {
+  .groups-invitations-page .user-avatar-enhanced img {
     width: 50px;
     height: 50px;
   }
 
-  .group-title-enhanced,
-  .user-name-enhanced {
+  .groups-invitations-page .group-title-enhanced,
+.groups-invitations-page .user-name-enhanced {
     font-size: 1.125rem;
   }
 
-  .invitation-actions-enhanced,
-  .request-actions-enhanced {
+  .groups-invitations-page .invitation-actions-enhanced,
+.groups-invitations-page .request-actions-enhanced {
     flex-direction: column;
     gap: 0.5rem;
   }
 
-  .accept-button-enhanced,
-  .approve-button-enhanced,
-  .decline-button-enhanced,
-  .reject-button-enhanced {
+  .groups-invitations-page .accept-button-enhanced,
+.groups-invitations-page .approve-button-enhanced,
+.groups-invitations-page .decline-button-enhanced,
+.groups-invitations-page .reject-button-enhanced {
     min-height: 44px;
   }
 
   /* Empty State Mobile */
-  .empty-state-enhanced {
+  .groups-invitations-page .empty-state-enhanced {
     padding: 3rem 1.5rem;
     border-radius: 16px;
   }
 
-  .empty-content h3 {
+  .groups-invitations-page .empty-content h3 {
     font-size: 1.5rem;
   }
 
-  .empty-content p {
+  .groups-invitations-page .empty-content p {
     font-size: 1rem;
   }
 
-  .empty-actions {
+  .groups-invitations-page .empty-actions {
     flex-direction: column;
     width: 100%;
     max-width: 280px;
     margin: 0 auto;
   }
 
-  .empty-primary-button {
+  .groups-invitations-page .empty-primary-button {
     width: 100%;
     justify-content: center;
     min-height: 48px;
@@ -932,60 +932,61 @@
 
 /* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1024px) {
-  .home-page {
+  .groups-invitations-page {
     padding-left: 240px;
   }
 
-  .main-content {
+  .groups-invitations-page .main-content {
     padding: 1.5rem;
     max-width: 900px;
     margin: 1.5rem auto;
   }
 
-  .card, .feed-card {
+  .groups-invitations-page .card,
+.groups-invitations-page .feed-card {
     margin: 0;
     padding: 1.5rem;
     border-radius: 20px;
   }
 
   /* Hero Section Tablet */
-  .invitations-hero-section {
+  .groups-invitations-page .invitations-hero-section {
     min-height: 240px;
   }
 
-  .hero-content {
+  .groups-invitations-page .hero-content {
     padding: 2rem;
   }
 
-  .hero-title {
+  .groups-invitations-page .hero-title {
     font-size: 2.25rem;
   }
 
-  .hero-actions {
+  .groups-invitations-page .hero-actions {
     align-items: flex-end;
   }
 
   /* Content Tablet */
-  .section-header {
+  .groups-invitations-page .section-header {
     flex-direction: row;
   }
 
-  .section-title {
+  .groups-invitations-page .section-title {
     font-size: 1.375rem;
   }
 
-  .invitations-grid,
-  .requests-grid {
+  .groups-invitations-page .invitations-grid,
+.groups-invitations-page .requests-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
   }
 
   /* Empty State Tablet */
-  .empty-state-enhanced {
+  .groups-invitations-page .empty-state-enhanced {
     padding: 3.5rem 2rem;
   }
 
-  .empty-actions {
+  .groups-invitations-page .empty-actions {
     flex-direction: row;
     max-width: none;
   }
@@ -993,84 +994,149 @@
 
 /* Desktop responsive styles */
 @media (min-width: 1025px) {
-  .home-page {
+  .groups-invitations-page {
     padding-left: var(--sidebar-width);
   }
 
-  .main-content {
+  .groups-invitations-page .main-content {
     max-width: 1200px;
     margin: 2rem auto;
     padding: 0 2rem;
   }
 
-  .card, .feed-card {
+  .groups-invitations-page .card,
+.groups-invitations-page .feed-card {
     border-radius: 24px;
   }
 
   /* Hero Section Desktop */
-  .invitations-hero-section {
+  .groups-invitations-page .invitations-hero-section {
     min-height: 280px;
   }
 
-  .hero-content {
+  .groups-invitations-page .hero-content {
     padding: 2.5rem;
   }
 
-  .hero-title {
+  .groups-invitations-page .hero-title {
     font-size: 2.5rem;
   }
 
   /* Content Desktop */
-  .invitations-grid,
-  .requests-grid {
+  .groups-invitations-page .invitations-grid,
+.groups-invitations-page .requests-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
   }
 
   /* Enhanced hover effects for desktop */
-  .invitation-card-enhanced:hover,
-  .request-card-enhanced:hover {
-    transform: translateY(-12px) scale(1.03);
+  .groups-invitations-page .invitation-card-enhanced:hover,
+.groups-invitations-page .request-card-enhanced:hover {
+    transform: none;
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
   }
 
-  .hero-primary-button:hover {
-    transform: translateY(-3px) scale(1.05);
+  .groups-invitations-page .hero-primary-button:hover {
+    transform: none;
   }
 
-  .empty-primary-button:hover {
-    transform: translateY(-3px) scale(1.02);
+  .groups-invitations-page .empty-primary-button:hover {
+    transform: none;
   }
 
-  .accept-button-enhanced:hover,
-  .approve-button-enhanced:hover {
-    transform: translateY(-3px);
+  .groups-invitations-page .accept-button-enhanced:hover,
+.groups-invitations-page .approve-button-enhanced:hover {
+    transform: none;
     box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
   }
 
-  .decline-button-enhanced:hover,
-  .reject-button-enhanced:hover {
-    transform: translateY(-3px);
+  .groups-invitations-page .decline-button-enhanced:hover,
+.groups-invitations-page .reject-button-enhanced:hover {
+    transform: none;
     box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
   }
 }
 
 /* High-resolution displays */
 @media (min-width: 1440px) {
-  .main-content {
+  .groups-invitations-page .main-content {
     max-width: 1400px;
   }
 
-  .invitations-grid,
-  .requests-grid {
+  .groups-invitations-page .invitations-grid,
+.groups-invitations-page .requests-grid {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .hero-title {
+  .groups-invitations-page .hero-title {
     font-size: 3rem;
   }
 
-  .section-title {
+  .groups-invitations-page .section-title {
     font-size: 1.5rem;
   }
+}
+
+
+/* Shared home theme: page-scoped surfaces and interaction states. */
+.groups-invitations-page { color: var(--app-text); font-family: var(--font-geist-sans), system-ui, sans-serif; font-size: 15px; line-height: 1.6; min-width: 0; min-height: 100dvh; padding-left: var(--sidebar-width); }
+.groups-invitations-page::before, .groups-invitations-page::after { content: none; }
+.groups-invitations-page :is(input, textarea, select) { color-scheme: dark; color: var(--app-text); background: var(--app-input); border-color: var(--app-border); border-radius: 9px; font-family: inherit; }
+.groups-invitations-page :is(input, textarea)::placeholder { color: var(--app-muted); opacity: .75; }
+.groups-invitations-page :is(input, textarea, select):focus { border-color: var(--app-accent); box-shadow: 0 0 0 3px var(--app-tint); }
+.groups-invitations-page :is(button, a, input, textarea, select):focus-visible { outline: 3px solid var(--app-accent); outline-offset: 3px; }
+.groups-invitations-page :is(button, .primary-button, .secondary-button, .text-link) { font-family: inherit; transition: color 160ms, background-color 160ms, border-color 160ms, box-shadow 160ms; }
+.groups-invitations-page :is(button, .primary-button, .secondary-button):disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.groups-invitations-page :is(.hero-title, .form-title, .page-title, .card-title) { color: var(--app-text); -webkit-text-fill-color: var(--app-text); background: none; text-shadow: none; letter-spacing: -.6px; }
+.groups-invitations-page :is(.hero-description, .form-subtitle, .post-date, .image-note, .empty-list-message, .loading-text) { color: var(--app-muted); }
+.groups-invitations-page :is(.primary-button, .save-button, .submit-button, .submit-button-enhanced, .create-button, .send-button, .hero-primary-button, .new-chat-button-large) { min-height: 44px; background: var(--app-primary-background); color: #fff; border: 1px solid var(--app-border-hover); border-radius: 9px; font-weight: 600; box-shadow: var(--app-shadow); }
+.groups-invitations-page :is(.primary-button, .save-button, .submit-button, .submit-button-enhanced, .create-button, .send-button, .hero-primary-button, .new-chat-button-large):hover:not(:disabled) { background: var(--app-primary-background-hover); color: #fff; border-color: var(--app-accent); transform: none; }
+.groups-invitations-page :is(.secondary-button, .cancel-button, .cancel-button-enhanced, .hero-secondary-button, .new-chat-button, .image-button, .message-button) { min-height: 44px; background: var(--app-tint); color: var(--app-accent); border: 1px solid var(--app-border); border-radius: 9px; }
+.groups-invitations-page :is(.secondary-button, .cancel-button, .cancel-button-enhanced, .hero-secondary-button, .new-chat-button, .image-button, .message-button):hover:not(:disabled) { background: var(--app-hover); color: var(--app-accent-hover); border-color: var(--app-border-hover); transform: none; }
+.groups-invitations-page :is(.tab-button, .nav-button) { color: var(--app-muted); border-color: var(--app-border); }
+.groups-invitations-page :is(.tab-button, .nav-button):hover { background: var(--app-hover); color: var(--app-accent-hover); transform: none; }
+.groups-invitations-page :is(.tab-button.active, .nav-button.active, .secondary-button.active) { background: var(--app-tint); color: var(--app-accent); border-color: var(--app-border-hover); }
+.groups-invitations-page :is(.error-message, .error-message-enhanced) { background: var(--app-danger-bg); color: var(--app-danger); border-color: var(--app-danger); }
+.groups-invitations-page .success-message { background: rgba(16,185,129,.14); color: #a7f3d0; border-color: rgba(110,231,183,.3); }
+.groups-invitations-page :is(.modal-content, .invite-modal) { background: var(--app-surface-solid); color: var(--app-text); border: 1px solid var(--app-border); border-radius: 14px; box-shadow: var(--app-shadow); max-width: calc(100vw - 32px); }
+.groups-invitations-page :is(.modal-overlay, .image-modal) { background: rgba(2,6,23,.82); backdrop-filter: blur(8px); }
+.groups-invitations-page :is(.modal-close, .close-button, .image-modal-close) { color: var(--app-muted); background: transparent; border-radius: 8px; }
+.groups-invitations-page :is(.modal-close, .close-button, .image-modal-close):hover { color: var(--app-accent-hover); background: var(--app-hover); }
+@media (max-width: 767px) {
+ .groups-invitations-page { padding-left: 0; padding-top: 80px; }
+ .groups-invitations-page :is(input, textarea, select) { font-size: 16px; }
+ .groups-invitations-page :is(.main-content, .users-container) { padding: 20px 16px 40px; max-width: 100%; min-width: 0; }
+ .groups-invitations-page :is(.form-actions, .form-actions-enhanced, .hero-actions) { flex-wrap: wrap; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .groups-invitations-page *, .groups-invitations-page *::before, .groups-invitations-page *::after { animation: none; transition: none; }
+}
+
+/* Route-local shell prevents page styles leaking into the home feed. */
+.groups-invitations-page > .main-content { width: 100%; max-width: 1216px; padding: 44px 48px 64px; margin: 0 auto; min-width: 0; }
+.groups-invitations-page :is(.feed-card,.create-form-section,.showcase-section,.invitations-section) { min-width: 0; }
+.groups-invitations-page .main-content > :is(.card,.feed-card) { background: transparent; border: 0; padding: 0; box-shadow: none; }
+.groups-invitations-page .invitations-hero-section { min-height: 0; background: var(--app-surface); border: 1px solid var(--app-border); border-radius: 14px; box-shadow: var(--app-shadow); }
+.groups-invitations-page :is(.hero-pattern,.hero-gradient,.empty-sparkles) { display: none; }
+.groups-invitations-page .hero-content { padding: 28px; gap: 24px; }
+.groups-invitations-page .hero-title { font-size: clamp(26px,3vw,32px); font-weight: 650; letter-spacing: -.8px; }
+.groups-invitations-page .hero-description { color: var(--app-muted); font-size: 15px; line-height: 1.7; }
+.groups-invitations-page :is(.hero-primary-button,.empty-primary-button,.submit-button-enhanced) { min-height: 44px; background: var(--app-primary-background); color: #fff; border: 1px solid var(--app-border-hover); border-radius: 9px; padding: 11px 18px; font-size: 14px; }
+.groups-invitations-page :is(.hero-primary-button,.empty-primary-button,.submit-button-enhanced):hover:not(:disabled) { background: var(--app-primary-background-hover); color: #fff; border-color: var(--app-accent); transform: none; }
+.groups-invitations-page :is(.hero-secondary-button,.empty-secondary-button,.cancel-button-enhanced) { min-height: 44px; background: var(--app-tint); color: var(--app-accent); border: 1px solid var(--app-border); border-radius: 9px; padding: 11px 18px; font-size: 14px; }
+.groups-invitations-page :is(.hero-secondary-button,.empty-secondary-button,.cancel-button-enhanced):hover:not(:disabled) { background: var(--app-hover); color: var(--app-accent-hover); border-color: var(--app-border-hover); transform: none; }
+.groups-invitations-page :is(.hero-primary-button,.submit-button-enhanced)::before { content: none; }
+.groups-invitations-page :is(.group-card-enhanced,.discover-card-enhanced,.invitation-card,.request-card,.info-card,.empty-state-enhanced) { background: var(--app-surface); color: var(--app-text); border: 1px solid var(--app-border); border-radius: 14px; box-shadow: var(--app-shadow); }
+.groups-invitations-page :is(.group-card-enhanced,.discover-card-enhanced,.invitation-card,.request-card):hover { background: var(--app-surface); border-color: var(--app-border-hover); transform: none; }
+.groups-invitations-page :is(.filter-button,.filter-button.active):hover { color: var(--app-accent-hover); background: var(--app-hover); }
+.groups-invitations-page .filter-button.active { color: var(--app-accent); background: var(--app-tint); }
+.groups-invitations-page :is(.stat-label,.feature-text) { color: var(--app-muted); }
+.groups-invitations-page :is(.form-textarea-enhanced,.form-textarea,.form-input-enhanced) { background: var(--app-input); color: var(--app-text); border-color: var(--app-border); border-radius: 9px; }
+.groups-invitations-page :is(.groups-grid-enhanced,.discover-groups-grid,.invitations-grid) { grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+@media(max-width:767px) {
+ .groups-invitations-page > .main-content { padding: 20px 16px 40px; }
+ .groups-invitations-page .hero-content { padding: 20px; flex-direction: column; align-items: flex-start; text-align: left; }
+ .groups-invitations-page .hero-actions { align-items: stretch; width: 100%; }
+ .groups-invitations-page :is(.hero-primary-button,.hero-secondary-button) { justify-content: center; }
+ .groups-invitations-page :is(.groups-grid-enhanced,.discover-groups-grid,.invitations-grid) { grid-template-columns: minmax(0,1fr); }
 }

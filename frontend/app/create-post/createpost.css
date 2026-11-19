@@ -6,44 +6,44 @@
 
 /* Remove old mobile styles - replaced with comprehensive responsive design below */
 
-.create-post-container {
+.create-post-page .create-post-container {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     padding: 20px;
-    background-color: #f5f7fb;
+    background-color: var(--app-surface);
   }
-  
-  .create-post-card {
+
+  .create-post-page .create-post-card {
     width: 100%;
     max-width: 600px;
-    background-color: white;
+    background-color: var(--app-surface);
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     padding: 30px;
   }
-  
-  .create-post-title {
+
+  .create-post-page .create-post-title {
     font-size: 24px;
     font-weight: 600;
-    color: #333;
+    color: var(--app-text);
     margin-bottom: 20px;
     text-align: center;
   }
 
-  .current-user-section {
+  .create-post-page .current-user-section {
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 16px;
-    background: #f8fafc;
+    background: var(--app-surface);
     border-radius: 12px;
     margin-bottom: 24px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--app-border);
   }
 
-  .current-user-avatar {
+  .create-post-page .current-user-avatar {
     width: 48px;
     height: 48px;
     border-radius: 50%;
@@ -51,17 +51,17 @@
     flex-shrink: 0;
   }
 
-  .current-user-avatar .avatar-img {
+  .create-post-page .current-user-avatar .avatar-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  .current-user-avatar .avatar-placeholder {
+  .create-post-page .current-user-avatar .avatar-placeholder {
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: var(--app-gradient);
+    color: var(--app-text);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -69,148 +69,149 @@
     font-weight: 600;
   }
 
-  .current-user-info {
+  .create-post-page .current-user-info {
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
 
-  .current-user-name {
+  .create-post-page .current-user-name {
     font-weight: 600;
     font-size: 16px;
-    color: #1e293b;
+    color: var(--app-text);
   }
 
-  .posting-as {
+  .create-post-page .posting-as {
     font-size: 14px;
-    color: #64748b;
+    color: var(--app-muted);
   }
 
-  .create-post-form {
+  .create-post-page .create-post-form {
     display: flex;
     flex-direction: column;
     gap: 20px;
   }
-  
-  .form-group {
+
+  .create-post-page .form-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-  
-  .form-group label {
+
+  .create-post-page .form-group label {
     font-size: 14px;
     font-weight: 500;
-    color: #555;
+    color: var(--app-muted);
   }
-  
-  .content-textarea {
+
+  .create-post-page .content-textarea {
     width: 100%;
     padding: 12px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--app-border);
     border-radius: 8px;
     resize: vertical;
     font-family: inherit;
     font-size: 16px;
     transition: border-color 0.2s;
   }
-  
-  .content-textarea:focus {
+
+  .create-post-page .content-textarea:focus {
     outline: none;
-    border-color: #4a90e2;
+    border-color: var(--app-border-hover);
   }
 
-  .character-counter {
+  .create-post-page .character-counter {
     font-size: 12px;
-    color: #666;
+    color: var(--app-muted);
     text-align: right;
     margin-top: 4px;
   }
 
-  .character-counter.over-limit {
-    color: #dc2626;
+  .create-post-page .character-counter.over-limit {
+    color: var(--app-danger);
     font-weight: 600;
   }
-  
-  .file-input {
+
+  .create-post-page .file-input {
     padding: 8px 0;
   }
-  
-  .privacy-select {
+
+  .create-post-page .privacy-select {
     padding: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--app-border);
     border-radius: 8px;
-    background-color: white;
+    background-color: var(--app-input);
     font-size: 16px;
   }
-  
-  .form-actions {
+
+  .create-post-page .form-actions {
     display: flex;
     justify-content: space-between;
     margin-top: 10px;
   }
-  
-  .cancel-button, .submit-button {
+
+  .create-post-page .cancel-button,
+.create-post-page .submit-button {
     padding: 12px 24px;
     border-radius: 8px;
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s;
   }
-  
-  .cancel-button {
-    background-color: #f1f1f1;
-    color: #555;
+
+  .create-post-page .cancel-button {
+    background-color: var(--app-surface);
+    color: var(--app-muted);
     border: none;
   }
-  
-  .cancel-button:hover {
-    background-color: #e5e5e5;
+
+  .create-post-page .cancel-button:hover {
+    background-color: var(--app-surface);
   }
-  
-  .submit-button {
-    background-color: #4a90e2;
-    color: white;
+
+  .create-post-page .submit-button {
+    background-color: var(--app-tint);
+    color: var(--app-text);
     border: none;
   }
-  
-  .submit-button:hover {
-    background-color: #3a80d2;
+
+  .create-post-page .submit-button:hover {
+    background-color: var(--app-tint);
   }
-  
-  .submit-button:disabled {
-    background-color: #a0c3e8;
+
+  .create-post-page .submit-button:disabled {
+    background-color: var(--app-surface);
     cursor: not-allowed;
   }
-  
-  .error-message {
-    background-color: #ffebee;
-    color: #d32f2f;
+
+  .create-post-page .error-message {
+    background-color: var(--app-surface);
+    color: var(--app-danger);
     padding: 12px;
     border-radius: 8px;
     margin-bottom: 16px;
   }
-  
-  .image-preview-container {
+
+  .create-post-page .image-preview-container {
     position: relative;
     margin-bottom: 10px;
   }
-  
-  .image-preview {
+
+  .create-post-page .image-preview {
     width: 100%;
     max-height: 300px;
     object-fit: contain;
     border-radius: 8px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--app-border);
   }
-  
-  .remove-image-btn {
+
+  .create-post-page .remove-image-btn {
     position: absolute;
     top: 10px;
     right: 10px;
-    background-color: rgba(0, 0, 0, 0.6);
-    color: white;
+    background-color: var(--app-surface);
+    color: var(--app-text);
     border: none;
     border-radius: 50%;
     width: 30px;
@@ -221,25 +222,25 @@
     cursor: pointer;
     font-size: 14px;
   }
-  
-  .remove-image-btn:hover {
-    background-color: rgba(0, 0, 0, 0.8);
+
+  .create-post-page .remove-image-btn:hover {
+    background-color: var(--app-surface);
   }
-  
+
   /* Follower selector styles */
-  .follower-selector {
+  .create-post-page .follower-selector {
     margin-top: 16px;
   }
 
-  .selected-count {
+  .create-post-page .selected-count {
     font-size: 14px;
-    color: #4a90e2;
+    color: var(--app-accent);
     font-weight: 500;
     margin-bottom: 12px;
     padding: 8px 12px;
-    background-color: rgba(74, 144, 226, 0.1);
+    background-color: var(--app-input);
     border-radius: 6px;
-    border: 1px solid rgba(74, 144, 226, 0.2);
+    border: 1px solid var(--app-border);
   }
 
   /* Mobile responsive styles for create post */
@@ -249,75 +250,75 @@
       padding-top: 80px;
     }
 
-    .create-post-container {
+    .create-post-page .create-post-container {
       padding: 1rem;
     }
 
-    .create-post-card {
+    .create-post-page .create-post-card {
       padding: 1.5rem;
       margin: 0;
       border-radius: 12px;
     }
 
-    .create-post-title {
+    .create-post-page .create-post-title {
       font-size: 20px;
       margin-bottom: 16px;
     }
 
-    .current-user-section {
+    .create-post-page .current-user-section {
       padding: 12px;
       margin-bottom: 20px;
     }
 
-    .current-user-avatar {
+    .create-post-page .current-user-avatar {
       width: 40px;
       height: 40px;
     }
 
-    .form-group {
+    .create-post-page .form-group {
       margin-bottom: 20px;
     }
 
-    .form-group label {
+    .create-post-page .form-group label {
       font-size: 14px;
       margin-bottom: 8px;
     }
 
-    .form-input,
-    .form-textarea,
-    .form-select {
+    .create-post-page .form-input,
+.create-post-page .form-textarea,
+.create-post-page .form-select {
       padding: 12px 16px;
       font-size: 16px;
       border-radius: 8px;
     }
 
-    .form-textarea {
+    .create-post-page .form-textarea {
       min-height: 120px;
     }
 
-    .file-input-container {
+    .create-post-page .file-input-container {
       padding: 16px;
     }
 
-    .image-preview {
+    .create-post-page .image-preview {
       max-width: 100%;
       border-radius: 8px;
     }
 
-    .follower-selector {
+    .create-post-page .follower-selector {
       margin-top: 12px;
     }
 
-    .follower-list {
+    .create-post-page .follower-list {
       max-height: 200px;
     }
 
-    .follower-item {
+    .create-post-page .follower-item {
       padding: 12px;
       margin-bottom: 8px;
     }
 
-    .submit-button {
+    .create-post-page .submit-button {
       padding: 14px 24px;
       font-size: 16px;
       min-height: 48px;
@@ -326,57 +327,57 @@
     }
 
     /* Enhanced mobile form interactions */
-    .file-input-container {
-      border: 2px dashed #ccc;
+    .create-post-page .file-input-container {
+      border: 2px dashed var(--app-border);
       border-radius: 8px;
       padding: 1.5rem;
       text-align: center;
-      background: #f9f9f9;
+      background: var(--app-input);
       margin: 1rem 0;
     }
 
-    .file-input-container:hover {
+    .create-post-page .file-input-container:hover {
       border-color: var(--primary-color);
-      background: #f0f0f0;
+      background: var(--app-input);
     }
 
-    .privacy-selector {
+    .create-post-page .privacy-selector {
       margin: 1rem 0;
     }
 
-    .privacy-selector select {
+    .create-post-page .privacy-selector select {
       width: 100%;
       padding: 0.75rem;
       font-size: 1rem;
       border-radius: 8px;
-      border: 1px solid #ddd;
-      background: white;
+      border: 1px solid var(--app-border);
+      background: var(--app-input);
     }
 
     /* User selector improvements */
-    .user-selector-mode {
+    .create-post-page .user-selector-mode {
       margin: 1rem 0;
     }
 
-    .mode-buttons {
+    .create-post-page .mode-buttons {
       display: flex;
       gap: 0.5rem;
       margin-bottom: 1rem;
     }
 
-    .mode-button {
+    .create-post-page .mode-button {
       flex: 1;
       padding: 0.75rem;
       border-radius: 8px;
-      border: 1px solid #ddd;
-      background: white;
+      border: 1px solid var(--app-border);
+      background: var(--app-surface);
       font-size: 0.9rem;
       min-height: 44px;
     }
 
-    .mode-button.active {
-      background: var(--primary-color);
-      color: white;
+    .create-post-page .mode-button.active {
+      background: var(--app-primary-background);
+      color: var(--app-text);
       border-color: var(--primary-color);
     }
   }
@@ -387,92 +388,139 @@
       padding-left: 240px;
     }
 
-    .create-post-container {
+    .create-post-page .create-post-container {
       padding: 2rem;
     }
 
-    .create-post-card {
+    .create-post-page .create-post-card {
       max-width: 600px;
       margin: 0 auto;
     }
   }
-  
-  .followers-list {
+
+  .create-post-page .followers-list {
     max-height: 200px;
     overflow-y: auto;
-    border: 1px solid #ddd;
+    border: 1px solid var(--app-border);
     border-radius: 8px;
     margin-top: 8px;
   }
-  
-  .follower-item {
+
+  .create-post-page .follower-item {
     display: flex;
     align-items: center;
     padding: 10px 15px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--app-border);
     cursor: pointer;
     transition: background-color 0.2s;
   }
-  
-  .follower-item:last-child {
+
+  .create-post-page .follower-item:last-child {
     border-bottom: none;
   }
-  
-  .follower-item:hover {
-    background-color: #f5f7fb;
+
+  .create-post-page .follower-item:hover {
+    background-color: var(--app-surface);
   }
-  
-  .follower-item.selected {
-    background-color: rgba(74, 144, 226, 0.1);
+
+  .create-post-page .follower-item.selected {
+    background-color: var(--app-input);
   }
-  
-  .follower-avatar {
+
+  .create-post-page .follower-avatar {
     width: 32px;
     height: 32px;
     border-radius: 50%;
     overflow: hidden;
     margin-right: 12px;
-    background-color: #ddd;
+    background-color: var(--app-surface);
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  
-  .follower-avatar img {
+
+  .create-post-page .follower-avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  
-  .avatar-placeholder {
+
+  .create-post-page .avatar-placeholder {
     font-weight: 600;
-    color: #666;
+    color: var(--app-muted);
     text-transform: uppercase;
   }
-  
-  .follower-name {
+
+  .create-post-page .follower-name {
     flex: 1;
     font-size: 14px;
-    color: #333;
+    color: var(--app-text);
   }
-  
-  .follower-checkbox {
+
+  .create-post-page .follower-checkbox {
     margin-left: 12px;
   }
-  
-  .loading-followers {
+
+  .create-post-page .loading-followers {
     padding: 12px;
     text-align: center;
-    color: #777;
+    color: var(--app-muted);
     font-size: 14px;
   }
-  
-  .no-followers {
+
+  .create-post-page .no-followers {
     padding: 15px;
     text-align: center;
-    color: #777;
+    color: var(--app-muted);
     font-size: 14px;
-    background-color: #f5f7fb;
+    background-color: var(--app-surface);
     border-radius: 8px;
   }
-  
+
+
+/* Shared home theme: page-scoped surfaces and interaction states. */
+.create-post-page { color: var(--app-text); font-family: var(--font-geist-sans), system-ui, sans-serif; font-size: 15px; line-height: 1.6; min-width: 0; min-height: 100dvh; padding-left: var(--sidebar-width); }
+.create-post-page::before, .create-post-page::after { content: none; }
+.create-post-page :is(input, textarea, select) { color-scheme: dark; color: var(--app-text); background: var(--app-input); border-color: var(--app-border); border-radius: 9px; font-family: inherit; }
+.create-post-page :is(input, textarea)::placeholder { color: var(--app-muted); opacity: .75; }
+.create-post-page :is(input, textarea, select):focus { border-color: var(--app-accent); box-shadow: 0 0 0 3px var(--app-tint); }
+.create-post-page :is(button, a, input, textarea, select):focus-visible { outline: 3px solid var(--app-accent); outline-offset: 3px; }
+.create-post-page :is(button, .primary-button, .secondary-button, .text-link) { font-family: inherit; transition: color 160ms, background-color 160ms, border-color 160ms, box-shadow 160ms; }
+.create-post-page :is(button, .primary-button, .secondary-button):disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.create-post-page :is(.hero-title, .form-title, .page-title, .card-title) { color: var(--app-text); -webkit-text-fill-color: var(--app-text); background: none; text-shadow: none; letter-spacing: -.6px; }
+.create-post-page :is(.hero-description, .form-subtitle, .post-date, .image-note, .empty-list-message, .loading-text) { color: var(--app-muted); }
+.create-post-page :is(.primary-button, .save-button, .submit-button, .submit-button-enhanced, .create-button, .send-button, .hero-primary-button, .new-chat-button-large) { min-height: 44px; background: var(--app-primary-background); color: #fff; border: 1px solid var(--app-border-hover); border-radius: 9px; font-weight: 600; box-shadow: var(--app-shadow); }
+.create-post-page :is(.primary-button, .save-button, .submit-button, .submit-button-enhanced, .create-button, .send-button, .hero-primary-button, .new-chat-button-large):hover:not(:disabled) { background: var(--app-primary-background-hover); color: #fff; border-color: var(--app-accent); transform: none; }
+.create-post-page :is(.secondary-button, .cancel-button, .cancel-button-enhanced, .hero-secondary-button, .new-chat-button, .image-button, .message-button) { min-height: 44px; background: var(--app-tint); color: var(--app-accent); border: 1px solid var(--app-border); border-radius: 9px; }
+.create-post-page :is(.secondary-button, .cancel-button, .cancel-button-enhanced, .hero-secondary-button, .new-chat-button, .image-button, .message-button):hover:not(:disabled) { background: var(--app-hover); color: var(--app-accent-hover); border-color: var(--app-border-hover); transform: none; }
+.create-post-page :is(.tab-button, .nav-button) { color: var(--app-muted); border-color: var(--app-border); }
+.create-post-page :is(.tab-button, .nav-button):hover { background: var(--app-hover); color: var(--app-accent-hover); transform: none; }
+.create-post-page :is(.tab-button.active, .nav-button.active, .secondary-button.active) { background: var(--app-tint); color: var(--app-accent); border-color: var(--app-border-hover); }
+.create-post-page :is(.error-message, .error-message-enhanced) { background: var(--app-danger-bg); color: var(--app-danger); border-color: var(--app-danger); }
+.create-post-page .success-message { background: rgba(16,185,129,.14); color: #a7f3d0; border-color: rgba(110,231,183,.3); }
+.create-post-page :is(.modal-content, .invite-modal) { background: var(--app-surface-solid); color: var(--app-text); border: 1px solid var(--app-border); border-radius: 14px; box-shadow: var(--app-shadow); max-width: calc(100vw - 32px); }
+.create-post-page :is(.modal-overlay, .image-modal) { background: rgba(2,6,23,.82); backdrop-filter: blur(8px); }
+.create-post-page :is(.modal-close, .close-button, .image-modal-close) { color: var(--app-muted); background: transparent; border-radius: 8px; }
+.create-post-page :is(.modal-close, .close-button, .image-modal-close):hover { color: var(--app-accent-hover); background: var(--app-hover); }
+@media (max-width: 767px) {
+ .create-post-page { padding-left: 0; padding-top: 80px; }
+ .create-post-page :is(input, textarea, select) { font-size: 16px; }
+ .create-post-page :is(.main-content, .users-container) { padding: 20px 16px 40px; max-width: 100%; min-width: 0; }
+ .create-post-page :is(.form-actions, .form-actions-enhanced, .hero-actions) { flex-wrap: wrap; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .create-post-page *, .create-post-page *::before, .create-post-page *::after { animation: none; transition: none; }
+}
+
+
+.create-post-page { background: transparent; }
+.create-post-page .create-post-container { background: transparent; padding: 44px 32px 64px; min-height: 100dvh; align-items: flex-start; }
+.create-post-page .create-post-card { max-width: 760px; background: var(--app-surface); border: 1px solid var(--app-border); border-radius: 14px; padding: 28px; box-shadow: var(--app-shadow); }
+.create-post-page .create-post-title { color: var(--app-text); font-size: 28px; text-align: left; letter-spacing: -.6px; }
+.create-post-page :is(.current-user-section,.user-option,.selected-user) { background: var(--app-tint); border-color: var(--app-border); color: var(--app-text); }
+.create-post-page .current-user-name { color: var(--app-text); }
+.create-post-page .content-textarea { background: var(--app-input); color: var(--app-text); min-height: 180px; }
+.create-post-page .privacy-select { background: var(--app-input); color: var(--app-text); }
+.create-post-page .user-option:hover { background: var(--app-hover); }
+.create-post-page .form-group label { color: var(--app-muted); }
+@media (max-width:767px) { .create-post-page .create-post-container { padding: 20px 16px 40px; min-height: auto; } .create-post-page .create-post-card { padding: 20px; } }

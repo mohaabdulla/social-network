@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import { WebSocketClient } from '../webscoket/websocket'
+import './logout.css'
 
 export default function Logout() {
   const router = useRouter()
@@ -35,5 +36,5 @@ export default function Logout() {
     performLogout()
   }, [router])
 
-  return <div>Logging out...</div>
+  return <div className="logout-container"><div className="logout-card"><p className="logout-message">Logging out...</p></div></div>
 }

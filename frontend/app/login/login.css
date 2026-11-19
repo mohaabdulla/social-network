@@ -16,14 +16,7 @@
     left: 0;
     width: 200%;
     height: 100%;
-    background: radial-gradient(
-        circle at center,
-        #0f172a 0%,
-        #1e293b 25%,
-        #020617 50%,
-        #0f172a 75%,
-        #020617 100%
-    );
+    background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
     opacity: 0.9;
     z-index: -2;
     animation: quantumFluctuation 15s ease-in-out infinite;
@@ -37,14 +30,9 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: 
-   
-        radial-gradient(1px 1px at 20% 20%, rgba(64, 224, 208, 0.3) 0%, transparent 100%),
-        radial-gradient(2px 2px at 40% 40%, rgba(135, 206, 235, 0.3) 0%, transparent 100%),
-        radial-gradient(2px 2px at 60% 60%, rgba(147, 112, 219, 0.3) 0%, transparent 100%),
+    background:
 
-        linear-gradient(45deg, transparent 45%, rgba(135, 206, 235, 0.1) 50%, transparent 55%),
-        linear-gradient(-45deg, transparent 45%, rgba(147, 112, 219, 0.1) 50%, transparent 55%);
+        linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
     background-size: 200px 200px, 300px 300px, 400px 400px, 600px 600px, 600px 600px;
     z-index: -1;
     animation: particleCollision 20s linear infinite;
@@ -91,10 +79,8 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: 
-        radial-gradient(circle at 20% 20%, var(--bg-color-1) 0%, transparent 40%),
-        radial-gradient(circle at 80% 80%, var(--bg-color-2) 0%, transparent 40%),
-        radial-gradient(circle at 50% 50%, var(--bg-color-3) 0%, transparent 50%);
+    background:
+        linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
     opacity: 0.1;
     animation: galaxySwirl 20s ease-in-out infinite;
 }
@@ -108,8 +94,8 @@
     }
 }
 
-.login-form-wrapper {
-    background: rgba(30, 41, 59, 0.72);
+.login-container .login-form-wrapper {
+    background: var(--app-surface);
     padding: 2.5rem 2rem 2rem 2rem;
     border-radius: 1.5rem;
     box-shadow: 0 8px 32px 0 rgba(79, 70, 229, 0.18), 0 0 0 2px rgba(118, 75, 162, 0.12);
@@ -117,85 +103,85 @@
     max-width: 28rem;
     position: relative;
     backdrop-filter: blur(16px) saturate(160%);
-    border: 1.5px solid rgba(118, 75, 162, 0.18);
+    border: 1.5px solid var(--app-border);
     transition: transform 0.3s, box-shadow 0.3s;
     animation: fadeIn 0.4s ease-in-out;
     overflow: hidden;
 }
 
-.login-form-wrapper:hover {
-    transform: translateY(-5px) scale(1.02);
+.login-container .login-form-wrapper:hover {
+    transform: none;
     box-shadow: 0 16px 48px 0 rgba(79, 70, 229, 0.28), 0 0 0 2px rgba(118, 75, 162, 0.18);
 }
 
-.form-title {
+.login-container .form-title {
     font-size: 2.1rem;
     font-weight: 800;
     margin-bottom: 1.2rem;
     text-align: center;
-    color: #fff;
+    color: var(--app-text);
     letter-spacing: 1px;
     text-shadow: 0 2px 16px #764ba2, 0 1px 0 #222;
     position: relative;
 }
 
-.form-title::after {
+.login-container .form-title::after {
     content: '';
     display: block;
     margin: 0.7rem auto 0 auto;
     width: 60px;
     height: 3px;
     border-radius: 2px;
-    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--app-surface-solid), var(--app-surface-strong));
     opacity: 0.7;
 }
 
-.form-group {
+.login-container .form-group {
     margin-bottom: 1.4rem;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
 
-.form-label {
+.login-container .form-label {
     font-size: 1rem;
     font-weight: 500;
-    color: #c7d2fe;
+    color: var(--app-text);
     margin-bottom: 0.2rem;
     letter-spacing: 0.5px;
 }
 
-.form-input {
+.login-container .form-input {
     width: 100%;
     padding: 0.85rem 1.1rem;
-    border: 2px solid rgba(118, 75, 162, 0.18);
+    border: 2px solid var(--app-border);
     border-radius: 1rem;
     font-size: 1.05rem;
-    background: rgba(255,255,255,0.13);
-    color: #fff;
+    background: var(--app-input);
+    color: var(--app-text);
     box-shadow: 0 2px 8px rgba(79, 70, 229, 0.07);
     transition: border 0.2s, box-shadow 0.2s, background 0.2s;
     outline: none;
     backdrop-filter: blur(2px);
 }
 
-.form-input:focus {
-    border: 2px solid #764ba2;
-    background: rgba(255,255,255,0.22);
+.login-container .form-input:focus {
+    border: 2px solid var(--app-border-hover);
+    background: var(--app-input);
     box-shadow: 0 0 12px 2px #764ba2a0;
 }
 
-.form-input::placeholder {
-    color: #c7d2fe;
+.login-container .form-input::placeholder {
+    color: var(--app-text);
     opacity: 0.7;
     font-size: 1rem;
     letter-spacing: 0.5px;
 }
 
-.submit-button {
+.login-container .submit-button {
     width: 100%;
-    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-    color: #fff;
+    background: var(--app-primary-background);
+    color: var(--app-text);
     padding: 0.85rem 1rem;
     border-radius: 1rem;
     margin-top: 0.5rem;
@@ -210,57 +196,105 @@
     z-index: 1;
 }
 
-.submit-button:hover {
-    background: linear-gradient(90deg, #764ba2 0%, #667eea 100%);
+.login-container .submit-button:hover {
+    background: var(--app-primary-background);
     box-shadow: 0 8px 32px 0 #764ba2a0;
-    transform: translateY(-2px) scale(1.03);
+    transform: none;
 }
 
-.error-message {
-    background: linear-gradient(90deg, #fed7d7 0%, #feb2b2 100%);
-    color: #c53030;
+.login-container .error-message {
+    background: var(--app-danger-bg);
+    color: var(--app-danger);
     padding: 0.85rem 1rem;
     border-radius: 0.75rem;
     margin-bottom: 1rem;
     font-size: 1rem;
-    border-left: 4px solid #d32f2f;
+    border-left: 4px solid var(--app-danger);
     box-shadow: 0 2px 8px rgba(229, 62, 62, 0.08);
     animation: fadeIn 0.3s ease-in-out;
 }
 
-.register-link {
+.login-container .register-link {
     text-align: center;
     margin-top: 1.2rem;
     font-size: 1rem;
-    color: #c7d2fe;
+    color: var(--app-text);
     letter-spacing: 0.5px;
 }
 
-.text-link {
-    color: #a78bfa;
+.login-container .text-link {
+    color: var(--app-accent);
     font-weight: 600;
     text-decoration: underline;
     transition: color 0.2s;
 }
 
-.text-link:hover {
-    color: #fff;
+.login-container .text-link:hover {
+    color: var(--app-text);
 }
 
 @media (max-width: 480px) {
-    .login-form-wrapper {
+    .login-container .login-form-wrapper {
         padding: 1.2rem 0.5rem;
         border-radius: 1rem;
     }
-    .form-title {
+    .login-container .form-title {
         font-size: 1.4rem;
     }
-    .form-input {
+    .login-container .form-input {
         font-size: 0.95rem;
         padding: 0.7rem 0.8rem;
     }
-    .submit-button {
+    .login-container .submit-button {
         font-size: 1rem;
         padding: 0.7rem 0.8rem;
     }
 }
+
+
+/* Shared home theme: page-scoped surfaces and interaction states. */
+.login-container { color: var(--app-text); font-family: var(--font-geist-sans), system-ui, sans-serif; font-size: 15px; line-height: 1.6; min-width: 0; min-height: 100dvh;  }
+.login-container::before, .login-container::after { content: none; }
+.login-container :is(input, textarea, select) { color-scheme: dark; color: var(--app-text); background: var(--app-input); border-color: var(--app-border); border-radius: 9px; font-family: inherit; }
+.login-container :is(input, textarea)::placeholder { color: var(--app-muted); opacity: .75; }
+.login-container :is(input, textarea, select):focus { border-color: var(--app-accent); box-shadow: 0 0 0 3px var(--app-tint); }
+.login-container :is(button, a, input, textarea, select):focus-visible { outline: 3px solid var(--app-accent); outline-offset: 3px; }
+.login-container :is(button, .primary-button, .secondary-button, .text-link) { font-family: inherit; transition: color 160ms, background-color 160ms, border-color 160ms, box-shadow 160ms; }
+.login-container :is(button, .primary-button, .secondary-button):disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.login-container :is(.hero-title, .form-title, .page-title, .card-title) { color: var(--app-text); -webkit-text-fill-color: var(--app-text); background: none; text-shadow: none; letter-spacing: -.6px; }
+.login-container :is(.hero-description, .form-subtitle, .post-date, .image-note, .empty-list-message, .loading-text) { color: var(--app-muted); }
+.login-container :is(.primary-button, .save-button, .submit-button, .submit-button-enhanced, .create-button, .send-button, .hero-primary-button, .new-chat-button-large) { min-height: 44px; background: var(--app-primary-background); color: #fff; border: 1px solid var(--app-border-hover); border-radius: 9px; font-weight: 600; box-shadow: var(--app-shadow); }
+.login-container :is(.primary-button, .save-button, .submit-button, .submit-button-enhanced, .create-button, .send-button, .hero-primary-button, .new-chat-button-large):hover:not(:disabled) { background: var(--app-primary-background-hover); color: #fff; border-color: var(--app-accent); transform: none; }
+.login-container :is(.secondary-button, .cancel-button, .cancel-button-enhanced, .hero-secondary-button, .new-chat-button, .image-button, .message-button) { min-height: 44px; background: var(--app-tint); color: var(--app-accent); border: 1px solid var(--app-border); border-radius: 9px; }
+.login-container :is(.secondary-button, .cancel-button, .cancel-button-enhanced, .hero-secondary-button, .new-chat-button, .image-button, .message-button):hover:not(:disabled) { background: var(--app-hover); color: var(--app-accent-hover); border-color: var(--app-border-hover); transform: none; }
+.login-container :is(.tab-button, .nav-button) { color: var(--app-muted); border-color: var(--app-border); }
+.login-container :is(.tab-button, .nav-button):hover { background: var(--app-hover); color: var(--app-accent-hover); transform: none; }
+.login-container :is(.tab-button.active, .nav-button.active, .secondary-button.active) { background: var(--app-tint); color: var(--app-accent); border-color: var(--app-border-hover); }
+.login-container :is(.error-message, .error-message-enhanced) { background: var(--app-danger-bg); color: var(--app-danger); border-color: var(--app-danger); }
+.login-container .success-message { background: rgba(16,185,129,.14); color: #a7f3d0; border-color: rgba(110,231,183,.3); }
+.login-container :is(.modal-content, .invite-modal) { background: var(--app-surface-solid); color: var(--app-text); border: 1px solid var(--app-border); border-radius: 14px; box-shadow: var(--app-shadow); max-width: calc(100vw - 32px); }
+.login-container :is(.modal-overlay, .image-modal) { background: rgba(2,6,23,.82); backdrop-filter: blur(8px); }
+.login-container :is(.modal-close, .close-button, .image-modal-close) { color: var(--app-muted); background: transparent; border-radius: 8px; }
+.login-container :is(.modal-close, .close-button, .image-modal-close):hover { color: var(--app-accent-hover); background: var(--app-hover); }
+@media (max-width: 767px) {
+ .login-container { padding: 24px 16px; }
+ .login-container :is(input, textarea, select) { font-size: 16px; }
+ .login-container :is(.main-content, .users-container) { padding: 20px 16px 40px; max-width: 100%; min-width: 0; }
+ .login-container :is(.form-actions, .form-actions-enhanced, .hero-actions) { flex-wrap: wrap; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .login-container *, .login-container *::before, .login-container *::after { animation: none; transition: none; }
+}
+
+
+.login-container { background: transparent; }
+.login-container .login-form-wrapper { background: var(--app-surface); border: 1px solid var(--app-border); border-radius: 14px; box-shadow: var(--app-shadow); padding: 32px; }
+.login-container .login-form-wrapper:hover { transform: none; border-color: var(--app-border-hover); }
+.login-container .form-title { font-size: 30px; font-weight: 650; letter-spacing: -.8px; }
+.login-container .form-input { border: 1px solid var(--app-border); border-radius: 9px; background: var(--app-input); min-height: 44px; font-size: 16px; box-shadow: none; }
+.login-container .form-input:focus { border-color: var(--app-accent); background: var(--app-input); box-shadow: 0 0 0 3px var(--app-tint); }
+.login-container .text-link { color: var(--app-accent); }
+.login-container .text-link:hover { color: var(--app-accent-hover); text-underline-offset: 3px; }
+.login-container .submit-button { letter-spacing: normal; font-size: 15px; }
+.login-container .submit-button:hover { transform: none; background: var(--app-primary-background-hover); box-shadow: var(--app-shadow); }
+@media(max-width:480px) { .login-container .login-form-wrapper { padding: 24px 20px; } }

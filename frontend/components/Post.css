@@ -1,7 +1,7 @@
 .post-card {
-  background-color: white;
+  background-color: var(--app-surface);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--app-shadow);
   padding: 20px;
   margin-bottom: 20px;
   overflow: hidden;
@@ -11,8 +11,8 @@
 }
 
 .post-error {
-  background-color: #ffebee;
-  color: #d32f2f;
+  background-color: var(--app-danger-bg);
+  color: var(--app-danger);
   padding: 10px;
   border-radius: 6px;
   margin-bottom: 15px;
@@ -37,7 +37,7 @@
   height: 40px;
   border-radius: 50%;
   overflow: hidden;
-  background-color: #e0e0e0;
+  background-color: var(--app-tint);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -52,7 +52,7 @@
 .avatar-placeholder {
   width: 100%;
   height: 100%;
-  background-color: #4a90e2;
+  background-color: var(--app-tint);
   color: white;
   display: flex;
   align-items: center;
@@ -70,7 +70,7 @@
   font-size: 16px;
   font-weight: 600;
   margin: 0;
-  color: #333;
+  color: var(--app-text);
 }
 
 .post-meta {
@@ -82,7 +82,7 @@
 
 .post-date {
   font-size: 12px;
-  color: #777;
+  color: var(--app-muted);
 }
 
 .privacy-indicator {
@@ -93,13 +93,13 @@
 }
 
 .privacy-indicator.private {
-  background-color: #fee2e2;
-  color: #dc2626;
+  background-color: var(--app-danger-bg);
+  color: var(--app-danger);
 }
 
 .privacy-indicator.friends {
-  background-color: #fef3c7;
-  color: #d97706;
+  background-color: var(--app-warning-bg);
+  color: var(--app-warning);
 }
 
 .post-actions {
@@ -116,13 +116,13 @@
 }
 
 .edit-post-btn {
-  background-color: #f0f0f0;
-  color: #555;
+  background-color: var(--app-input);
+  color: var(--app-muted);
 }
 
 .delete-post-btn {
-  background-color: #ffebee;
-  color: #d32f2f;
+  background-color: var(--app-danger-bg);
+  color: var(--app-danger);
 }
 
 .post-content {
@@ -132,7 +132,7 @@
 .post-text {
   margin: 0 0 15px 0;
   line-height: 1.5;
-  color: black;
+  color: var(--app-body-text);
 }
 
 .post-image-container {
@@ -144,9 +144,9 @@
   max-height: 400px;
   display: flex;
   justify-content: center;
-  background-color: #f5f5f5;
+  background-color: var(--app-surface-strong);
   cursor: pointer;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--app-border);
 }
 
 .post-image-container.loading {
@@ -180,7 +180,7 @@
   height: 40px;
   border: 3px solid rgba(0, 0, 0, 0.1);
   border-radius: 50%;
-  border-top-color: #4a90e2;
+  border-top-color: var(--app-accent);
   animation: spin 1s ease-in-out infinite;
 }
 
@@ -231,7 +231,7 @@
   align-items: center;
   margin-top: 15px;
   padding-top: 15px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--app-border);
 }
 
 .post-stats {
@@ -242,7 +242,7 @@
 
 .like-count {
   font-size: 14px;
-  color: #555;
+  color: var(--app-muted);
 }
 
 /* Mobile responsive styles for posts */
@@ -377,3 +377,12 @@
     gap: 1.5rem;
   }
 }
+/* Match feed cards wherever the shared Post component is used. */
+.post-card { border: 1px solid var(--app-border); backdrop-filter: blur(16px); transition: border-color 160ms ease,box-shadow 160ms ease; }
+.post-card:hover { border-color: var(--app-border-hover); }
+.post-card .avatar-placeholder { color: var(--app-accent); }
+.post-card .edit-post-btn:hover { background: var(--app-hover); color: var(--app-accent-hover); }
+.post-card .delete-post-btn:hover { background: rgba(190,24,93,.3); color: var(--app-danger); }
+.post-card .close-modal-btn:hover { color: var(--app-danger); }
+.post-card .post-text { overflow-wrap: anywhere; }
+.post-card :is(.edit-post-btn,.delete-post-btn) { min-height: 36px; }
